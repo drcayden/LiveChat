@@ -1,0 +1,30 @@
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
+
+const ChatSchema = new Schema({
+    chat_name: {
+        type: String,
+        required: true
+    },
+    users: [
+        {
+            type: Schema.Types.ObjectId,
+            ref: "user"
+        }
+    ],
+    chat_admin: {
+        type: Schema.Types.ObjectId,
+        ref: "user",
+        required: true
+    },
+    latest_message: {
+        type: Schema.Types.ObjectId,
+        ref: "message",
+    },
+    date: {
+        type: Date,
+        default: Date.now
+    }
+});
+
+module.exports = Chat = mongoose.model("chat", ChatSchema)
