@@ -21,8 +21,9 @@ app.get('/towebsite', (req, res) => res.setHeader('Location', 'http://127.0.0.1:
 app.use(express.json({extended: false}));
 
 // Define Routes
-// app.use('/api/users', require('./routes/api/users'));
+app.use('/api/users', require('./routes/api/users'));
 // app.use('/api/auth', require('./routes/api/auth'));
+// app.use('/api/post', require('./routes/api/post'));
 // app.use('/api/post', require('./routes/api/post'));
 
 // Set the port of the api server

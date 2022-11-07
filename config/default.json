@@ -1,3 +1,4 @@
-{   
+{
+    "jwtSecret": "0xenwjfnQ'phODU8732H8P+(_)bl:l|AFETGE",
     "mongoURI": "mongodb+srv://admin:Ub1j1eNgnotK3AUS@cluster0.5e63ukp.mongodb.net/?retryWrites=true&w=majority"
 }
