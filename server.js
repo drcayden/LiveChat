@@ -1,3 +1,5 @@
+console.log("Server starting");
+
 const express = require('express');
 const connectDB = require('./config/db');
 
@@ -8,9 +10,12 @@ const app = express();
 connectDB();
 
 // Set a response for '/'
-app.get('/', (req, res) => res.send('<!doctype html><html><head><meta charset="utf-8" /></head><body>API Server Running <p><a href="/tofrontpage">Go to Website</a></p></body></html>'));
+app.get('/', (req, res) => res.status(200)
+                              .send('<!doctype html><html><head><meta charset="utf-8" /></head><body>API Server Running <p><a href="/towebsite">Go to Website</a></p></body></html>'));
 // Set a response for '/tofrontpage'
-app.get('/tofrontpage', (req, res) => res.setHeader('Location', 'http://127.0.0.1:3000/').status(307).send('<!doctype html><head><meta charset="utf-8" /></head><html><body>Wait...</body></html>'));
+app.get('/towebsite', (req, res) => res.setHeader('Location', 'http://127.0.0.1:3000/')
+                                       .status(301)
+                                       .send('<!doctype html><head><meta charset="utf-8" /></head><html><body>Wait...</body></html>'));
 
 // Add a new middleware to the web server
 app.use(express.json({extended: false}));
@@ -25,3 +30,5 @@ const PORT = process.env.PORT || 5000;
 
 // Start listening for requests
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+
+console.log("Server started")

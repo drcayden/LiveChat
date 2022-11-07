@@ -1,7 +1,7 @@
 {
   "name": "livechat",
   "version": "0.0.1",
-  "description": "This is my second fullstack projct. It will be a private (and public) live chat service for websites that do not have live chat",
+  "description": "This is my second fullstack projct. It will be a private and public live chat service for websites that do not have live chat",
   "main": "server.js",
   "scripts": {
     "dev": "concurrently \"npm run server\"",

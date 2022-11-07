@@ -9,10 +9,10 @@ const connectDB = async () => {
             useNewUrlParser: true
         });
 
-        console.log('MongoDB Connected...');
+        console.log('[OK] MongoDB is UP and RUNNING');
     }
     catch(err) {
-        console.error(err.message);
+        console.error(`[Failed] MongoDB is NOT UP and NOT RUNNING\n[Failed] --- ${err.message} ---`);
         
         // Exit process with failure
         process.exit(1);
