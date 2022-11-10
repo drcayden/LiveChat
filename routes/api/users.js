@@ -7,7 +7,7 @@ const config = require('config');
 const User = require('../../models/User');
 
 // route: POST api/users
-// public access
+// Public access
 
 router.post(
     '/',
@@ -25,6 +25,7 @@ router.post(
     ],
     async (req, res) => {
         const errors = validationResult(req);
+
         if (!errors.isEmpty()) {
             return res.status(400).json({ errors: errors.array() });
         }
@@ -51,15 +52,12 @@ router.post(
                 }
             };
 
-            jwt.sign(payload, config.get('jwtSecret'), { expiresIn: 3600 }, (err, token) => {
+            jwt.sign(payload, config.get('jwtSecret'), { /* expiresIn: 3600 */ }, (err, token) => {
                 if (err) throw err;
-                    res.json({ token });
-                res.json(user);
+                res.json({ token });
             });
-            
         } catch (err) {
             console.error(err);
-
             res.status(500).send('Internal Server Error');
         }
     }
