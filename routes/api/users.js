@@ -12,7 +12,7 @@ const User = require('../../models/User');
 router.post(
     '/',
     [
-        check('full_name', 'Full Name is required').not().isEmpty(),
+        check('full_name', 'Full Name is required').notEmpty(),
         check("email", "Valid Email is required").isEmail(),
         check("phone", "Phone is required").isMobilePhone(),
         check("password", "Strong Password is required").isStrongPassword({
