@@ -21,6 +21,10 @@ const ChatSchema = new Schema({
         type: Schema.Types.ObjectId,
         ref: "message",
     },
+    publicity: {
+        type: Boolean,
+        required: true
+    },
     date: {
         type: Date,
         default: Date.now
