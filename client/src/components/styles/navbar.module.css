@@ -1,0 +1,14 @@
+.navLinks {
+	display: flex;
+}
+
+.navLinks li {
+	list-style-type: none;
+	margin-left: 5px;
+	margin-right: 5px;
+}
+
+.navLinks li a {
+	color: inherit;
+	text-decoration: none;
+}

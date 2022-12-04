@@ -1,202 +1,200 @@
-const express = require('express');
-const { check, validationResult } = require('express-validator');
+const express = require("express");
+const { check, validationResult } = require("express-validator");
 const router = express.Router();
-const auth = require('../../middleware/auth');
-const Chat = require('../../models/Chat');
+const auth = require("../../middleware/auth");
+const Chat = require("../../models/Chat");
 
 // route: POST api/chat
 // Private access
 
 router.post(
-    '/',
-    auth,
-    [
-        check('chat_name', 'You must provide the value chat name').notEmpty(),
-        check('publicity', 'You must provide the value publicity').isBoolean()
-    ],
-    async (req, res) => {
-        const errors = validationResult(req);
+	"/",
+	auth,
+	[
+		check("chat_name", "You must provide the value chat name").notEmpty(),
+		check("publicity", "You must provide the value publicity").isBoolean(),
+	],
+	async (req, res) => {
+		const errors = validationResult(req);
 
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
+		if (!errors.isEmpty()) {
+			return res.status(400).json({ errors: errors.array() });
+		}
 
-        const chat_admin = req.user.id;
-        const users = [chat_admin]
+		const chat_admin = req.user.id;
+		const users = [chat_admin];
 
-        if (!chat_admin) {
-            return res.status(400).json({ errors: [{ msg: "Bad request" }] });
-        }
+		if (!chat_admin) {
+			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
+		}
 
-        const { chat_name, publicity } = req.body;
-        
-        try {
-            let chat = new Chat({ chat_name, chat_admin, publicity, users });
-            result = await chat.save();
+		const { chat_name, publicity } = req.body;
 
-            return res.status(200).json({ chat });
-        } catch (err) {
-            console.error(err);
-            return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
-        }
-    }
+		try {
+			let chat = new Chat({ chat_name, chat_admin, publicity, users });
+			result = await chat.save();
+
+			return res.status(200).json({ chat });
+		} catch (err) {
+			console.error(err);
+			return res
+				.status(500)
+				.json({ errors: [{ msg: "Internal Server Error" }] });
+		}
+	}
 );
-
 
 // Add a user to a chat
 // Private
 router.put(
-    '/:chatId/addUser',
-    auth,
-    [
-        check('users', 'Users must be an array').isArray(),
-    ],
-    async (req, res) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
-        
-        // Get the chatid from the url
-        const chatId = req.params.chatId;
-        
-        // Get the users we are trying to add to the chat
-        const { users } = req.body;
+	"/:chatId/addUser",
+	auth,
+	[check("users", "Users must be an array").isArray()],
+	async (req, res) => {
+		const errors = validationResult(req);
+		if (!errors.isEmpty()) {
+			return res.status(400).json({ errors: errors.array() });
+		}
 
-        try {
-            // Get the chat
-            let chat = await Chat.findById(chatId);
-            if (!chat) {
-                return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
-            }
-            
-            // Check if the user is the admin of the chat
-            if (chat.chat_admin.toString() !== req.user.id) {
-                return res.status(401).json({ errors: [{ msg: "Unauthorized" }] });
-            }
+		// Get the chatid from the url
+		const chatId = req.params.chatId;
 
-            users.forEach(user => {
-                if (chat.users.includes(user)) {
-                    return res.status(400).json({ errors: [{ msg: "One or more users are already in chat" }] });
-                }
-            });
-            
-            // Add the users to the chat by extending the array
-            chat.users = [...chat.users, ...users];
+		// Get the users we are trying to add to the chat
+		const { users } = req.body;
 
-            await chat.save();
-            
-            return res.status(200).json({ chat });
-            
-        } catch (err) {
-            console.error(err);
-            return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
-        }
-    }
+		try {
+			// Get the chat
+			let chat = await Chat.findById(chatId);
+			if (!chat) {
+				return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
+			}
+
+			// Check if the user is the admin of the chat
+			if (chat.chat_admin.toString() !== req.user.id) {
+				return res.status(401).json({ errors: [{ msg: "Unauthorized" }] });
+			}
+
+			users.forEach((user) => {
+				if (chat.users.includes(user)) {
+					return res
+						.status(400)
+						.json({
+							errors: [{ msg: "One or more users are already in chat" }],
+						});
+				}
+			});
+
+			// Add the users to the chat by extending the array
+			chat.users = [...chat.users, ...users];
+
+			await chat.save();
+
+			return res.status(200).json({ chat });
+		} catch (err) {
+			console.error(err);
+			return res
+				.status(500)
+				.json({ errors: [{ msg: "Internal Server Error" }] });
+		}
+	}
 );
 
 // Remove a person from a chat
 // Private
 
 router.put(
-    '/:chatId/removeUser',
-    auth,
-    [
-        check('selectedUser', 'User not provided').notEmpty()
-    ],
-    async (req, res) => {
-        const errors = validationResult(req);
+	"/:chatId/removeUser",
+	auth,
+	[check("selectedUser", "User not provided").notEmpty()],
+	async (req, res) => {
+		const errors = validationResult(req);
 
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
+		if (!errors.isEmpty()) {
+			return res.status(400).json({ errors: errors.array() });
+		}
 
-        const chatId = req.params.chatId;
+		const chatId = req.params.chatId;
 
-        const { selectedUser } = req.body;
+		const { selectedUser } = req.body;
 
-        try {
-            let chat = await Chat.findById(chatId);
+		try {
+			let chat = await Chat.findById(chatId);
 
-            if (!chat) {
-                return res.status(404).json({ errors: [{ msg: "Chat Not Found" }] });
-            }
+			if (!chat) {
+				return res.status(404).json({ errors: [{ msg: "Chat Not Found" }] });
+			}
 
-            if (chat.chat_admin.toString() !== req.user.id) {
-                return res.status(401).json({ errors: [{ msg: "Unauthorized" }] });
-            }
+			if (chat.chat_admin.toString() !== req.user.id) {
+				return res.status(401).json({ errors: [{ msg: "Unauthorized" }] });
+			}
 
-            if (!chat.users.includes(selectedUser)) {
-                return res.status(400).json({ errors: [{ msg: "User not in chat" }] });
-            }
-            
-            // if the user we are trying to delete is the admin of the chat, we delete the chat
-            if (selectedUser === chat.chat_admin.toString()) {
-                await chat.remove();
-             
-                return res.status(200).json({ msg: "Chat deleted" });
-            }
-            
-            // Remove the users from the chat
-            chat.users = chat.users.filter(user => user.toString() !== selectedUser);
+			if (!chat.users.includes(selectedUser)) {
+				return res.status(400).json({ errors: [{ msg: "User not in chat" }] });
+			}
 
-            // If the chat is empty, delete it
-            if (chat.users.length === 0) {
-                await chat.remove();
+			// if the user we are trying to delete is the admin of the chat, we delete the chat
+			if (selectedUser === chat.chat_admin.toString()) {
+				await chat.remove();
 
-                return res.status(200).json({ msg: "Chat deleted" });
-            }
+				return res.status(200).json({ msg: "Chat deleted" });
+			}
 
-            await chat.save();
+			// Remove the users from the chat
+			chat.users = chat.users.filter(
+				(user) => user.toString() !== selectedUser
+			);
 
-            return res.status(200).json({ chat })
-        }
-        catch (err) {
-            console.error(err);
-            return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
-        }
-    }
-)
+			// If the chat is empty, delete it
+			if (chat.users.length === 0) {
+				await chat.remove();
+
+				return res.status(200).json({ msg: "Chat deleted" });
+			}
+
+			await chat.save();
+
+			return res.status(200).json({ chat });
+		} catch (err) {
+			console.error(err);
+			return res
+				.status(500)
+				.json({ errors: [{ msg: "Internal Server Error" }] });
+		}
+	}
+);
 
 // Get all chats for current user
 // Private
 
-router.get(
-    '/',
-    auth,
-    async (req, res) => {
-        const currentUser = req.user.id;
+router.get("/", auth, async (req, res) => {
+	const currentUser = req.user.id;
 
-        try {
-            let chats = await Chat.find({ users: currentUser });
-            return res.status(200).json({ chats });
-        } catch (err) {
-            console.error(err);
-            return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] })
-        }
-        
-    }
-)
+	try {
+		let chats = await Chat.find({ users: currentUser });
+		return res.status(200).json({ chats });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});
 
-router.get(
-    '/search/:chatName',
-    auth,
-    async (req, res) => {
-        const chatName = req.params.chatName;
+router.get("/search/:chatName", auth, async (req, res) => {
+	const chatName = req.params.chatName;
 
-        try {
-            let chats = await Chat.find({ chat_name: { $regex: chatName, $options: 'i' } });
-            
-            if (chats.length === 0) {
-                return res.status(404).json({ errors: [{ msg: "No chats found" }] });
-            }
-            
-            return res.status(200).json({ chats });
-        } catch (err) {
-            console.error(err);
-            return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] })
-        }
-    }
-)
+	try {
+		let chats = await Chat.find({
+			chat_name: { $regex: chatName, $options: "i" },
+		});
+
+		if (chats.length === 0) {
+			return res.status(404).json({ errors: [{ msg: "No chats found" }] });
+		}
+
+		return res.status(200).json({ chats });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});
 
 module.exports = router;
