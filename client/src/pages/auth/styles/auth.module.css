@@ -1,0 +1,13 @@
+.gridContainer {
+	min-width: 400px;
+	max-width: 600px;
+	margin: 20px auto;
+}
+
+.formFields {
+	padding: 15px;
+}
+
+.textField {
+	margin-top: 2px;
+}

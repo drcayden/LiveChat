@@ -12,21 +12,27 @@ import Profile from "./pages/users/Profile";
 import Support from "./pages/support/Support";
 import ForgotPassword from "./pages/auth/ForgotPassword";
 
+// Redux
+import { Provider } from "react-redux";
+import Store from "./Store";
+
 function App() {
 	return (
-		<Router>
-			<NavBar />
-			<Routes>
-				<Route path="/register" element={<Register />} />
-				<Route path="/login" element={<Login />} />
-				<Route path="/" element={<Home />} />
-				<Route path="/chats" element={<Chats />} />
-				<Route path="/chatroom" element={<Chatroom />} />
-				<Route path="/profile" element={<Profile />} />
-				<Route path="/support" element={<Support />} />
-				<Route path="/forgotpassword" element={<ForgotPassword />} />
-			</Routes>
-		</Router>
+		<Provider store={Store}>
+			<Router>
+				<NavBar />
+				<Routes>
+					<Route path="/register" element={<Register />} />
+					<Route path="/login" element={<Login />} />
+					<Route path="/" element={<Home />} />
+					<Route path="/chats" element={<Chats />} />
+					<Route path="/chatroom" element={<Chatroom />} />
+					<Route path="/profile" element={<Profile />} />
+					<Route path="/support" element={<Support />} />
+					<Route path="/forgotpassword" element={<ForgotPassword />} />
+				</Routes>
+			</Router>
+		</Provider>
 	);
 }
 

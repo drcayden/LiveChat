@@ -40,7 +40,7 @@ const NavBar = () => {
 							<li>
 								<Link to="/">Home</Link>
 							</li>
-							{pagesAuth.map((page) => (
+							{pagesUnauth.map((page) => (
 								<li>{page}</li>
 							))}
 						</ul>
