@@ -15,11 +15,12 @@ import {
 import { Link } from "react-router-dom";
 import styles from "./styles/auth.module.css";
 import { register } from "../../actions/auth";
+import axios from "axios";
 
 const Login = () => {
 	useEffect(() => {
-		// Console log login after 5 seconds
-		register("Hello", "World!", "aAb()1!", "0000000000");
+		console.log("Inside login component, before calling redux action");
+		register();
 	}, []);
 
 	return (

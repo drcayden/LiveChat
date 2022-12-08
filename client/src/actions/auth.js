@@ -8,18 +8,21 @@ import {
 	LOGOUT,
 } from "./types";
 
-export const register =
-	(full_name, email, password, phone) => async (dispatch) => {
-		console.log("register was called");
-		try {
-			await console.log("register was called");
-			dispatch({
-				type: REG_SUCCESS,
-				payload: "It worked!!!",
-			});
-		} catch (err) {
-			dispatch({
-				type: REG_FAIL,
-			});
-		}
-	};
+export const register = () => async (dispatch) => {
+	console.log("Inside action, before dispatch");
+	dispatch({
+		type: REG_SUCCESS,
+		payload: "It worked!!!",
+	});
+	// try {
+	// 	await console.log("register was called");
+	// 	dispatch({
+	// 		type: REG_SUCCESS,
+	// 		payload: "It worked!!!",
+	// 	});
+	// } catch (err) {
+	// 	dispatch({
+	// 		type: REG_FAIL,
+	// 	});
+	// }
+};
