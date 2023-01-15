@@ -44,12 +44,7 @@ const Register = () => {
 
 	return (
 		<Container>
-			<Grid
-				container
-				className={styles.gridContainer}
-				direction="column"
-				justifyContent="center"
-			>
+			<Grid container className={styles.gridContainer} direction="column">
 				<Grid className={styles.gridItem} item xs={12} sm={10} lg={8}>
 					<Paper elevation={3}>
 						<form className={styles.formFields} onSubmit={(e) => onSubmit(e)}>
@@ -94,12 +89,14 @@ const Register = () => {
 									/>
 								</FormControl>
 							</Stack>
-							{/* <ul>
+							<ul>
 								<li>
 									<Link to="/login">I have a account</Link>
 								</li>
-							</ul> */}
-							<input type="submit" value="Register" />
+							</ul>
+							<Button variant="contained" fullWidth>
+								Register
+							</Button>
 						</form>
 					</Paper>
 				</Grid>

@@ -17,6 +17,7 @@ router.post(
 		check("password", "Password required").exists(),
 	],
 	async (req, res) => {
+		console.log("req.body", req.body);
 		// Save the errors and return them if any
 		const errors = validationResult(req);
 
@@ -61,6 +62,7 @@ router.post(
 				}
 			);
 		} catch (err) {
+			console.log("Error: ", err.message);
 			console.error(err);
 
 			res.status(500).send("Internal Server Error");
