@@ -11,5 +11,5 @@ currently being supported with security updates.
 
 ## Reporting a Vulnerability
 
-To report a mild vulnerability, go to the security tab and click on 
+To report a mild vulnerability, go to the security tab and click on advisiotories and click on new draft and fill out the info
 To report a severe vulnerability, please email me.
