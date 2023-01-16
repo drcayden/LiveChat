@@ -11,5 +11,5 @@ currently being supported with security updates.
 
 ## Reporting a Vulnerability
 
-To report a mild vulnerability, open a new issue and tag it with #urgent and #security.
+To report a mild vulnerability, go to the security tab and click on 
 To report a severe vulnerability, please email me.
