@@ -1,11 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
+import { Navigate } from "react-router-dom";
 import {
 	Button,
 	Typography,
-	IconButton,
-	Toolbar,
-	Box,
-	AppBar,
 	TextField,
 	Paper,
 	Grid,
@@ -24,6 +21,13 @@ const Login = () => {
 	const isAuthed = useSelector(selectAuth);
 	const dispatch = useDispatch();
 
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+
+	if (isAuthed) {
+		return <Navigate to="/chats" />;
+	}
+
 	return (
 		<Container>
 			<Grid container className={styles.gridContainer} direction="column">
@@ -35,11 +39,13 @@ const Login = () => {
 								id="email"
 								className={styles.textField}
 								label="Email"
+								onChange={(e) => setEmail(e.target.value)}
 							/>
 							<TextField
 								id="password"
 								className={styles.textField}
 								label="Password"
+								onChange={(e) => setPassword(e.target.value)}
 							/>
 							<ul>
 								<li>
@@ -51,7 +57,7 @@ const Login = () => {
 							</ul>
 							<Button
 								variant="contained"
-								onClick={() => dispatch(login("dev@0x0.ops", "ABCa123!"))}
+								onClick={() => dispatch(login(email, password))}
 							>
 								Login
 							</Button>

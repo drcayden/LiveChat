@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
 	Button,
 	Typography,
@@ -18,86 +18,62 @@ import { Link } from "react-router-dom";
 import styles from "./styles/auth.module.css";
 import axios from "axios";
 
+import { useDispatch, useSelector } from "react-redux";
+import { selectAuth } from "../../reducers/authReducer";
+
+import { register } from "../../actions/authActions";
+
 const Register = () => {
-	const [values, setValues] = React.useState({
-		name: "",
-		email: "",
-		password: "",
-		phone: "",
-	});
+	const isAuthed = useSelector(selectAuth);
+	const dispatch = useDispatch();
 
-	const { name, email, password, phone } = values;
-
-	const handleChange = (prop) => (event) => {
-		setValues({ ...values, [prop]: event.target.value });
-	};
-
-	const onChange = (e) => {
-		setValues({ ...values, [e.target.name]: e.target.value });
-	};
-
-	const onSubmit = (e) => {
-		e.preventDefault();
-		console.log(values);
-		console.log("Submitting form");
-	};
+	const [name, setName] = useState("");
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [phone, setPhone] = useState("");
 
 	return (
 		<Container>
 			<Grid container className={styles.gridContainer} direction="column">
-				<Grid className={styles.gridItem} item xs={12} sm={10} lg={8}>
+				<Grid item className={styles.gridItem} xs={12} sm={10} lg={8}>
 					<Paper elevation={3}>
-						<form className={styles.formFields} onSubmit={(e) => onSubmit(e)}>
-							<Typography variant="h5">Register</Typography>
-							<Stack spacing={1}>
-								<FormControl fullWidth className={styles.formField}>
-									<InputLabel>Name</InputLabel>
-									<TextField
-										className={styles.textField}
-										label="Name"
-										value={name}
-										handleChange={handleChange("name")}
-									/>
-								</FormControl>
-								<FormControl fullWidth className={styles.formField}>
-									<InputLabel>Email</InputLabel>
-									<TextField
-										className={styles.textField}
-										label="Email"
-										value={email}
-										handleChange={handleChange("email")}
-									/>
-								</FormControl>
-								<FormControl fullWidth className={styles.formField}>
-									<InputLabel>Password</InputLabel>
-									<TextField
-										className={styles.textField}
-										label="Password"
-										value={password}
-										handleChange={handleChange("password")}
-									/>
-								</FormControl>
-								<FormControl fullWidth className={styles.formField}>
-									<InputLabel>Phone Number</InputLabel>
-									<TextField
-										className={styles.textField}
-										label="Phone Number"
-										value={phone}
-										onChange={(e) => {
-											onChange(e);
-										}}
-									/>
-								</FormControl>
-							</Stack>
+						<Stack className={styles.formFields} spacing={1}>
+							<Typography variant="h5">REGISTER for a NEW account!</Typography>
+							<TextField
+								className={styles.textField}
+								label="Name"
+								onChange={(e) => setName(e.target.value)}
+							/>
+							<TextField
+								className={styles.textField}
+								label="Email"
+								onChange={(e) => setEmail(e.target.value)}
+							/>
+							<TextField
+								className={styles.textField}
+								label="Password"
+								onChange={(e) => setPassword(e.target.value)}
+							/>
+							<TextField
+								className={styles.textField}
+								label="Phone"
+								onChange={(e) => setPhone(e.target.value)}
+							/>
 							<ul>
 								<li>
-									<Link to="/login">I have a account</Link>
+									<Link to="/forgotpassword">Forgot Password</Link>
+								</li>
+								<li>
+									<Link to="/register">I don't have a account</Link>
 								</li>
 							</ul>
-							<Button variant="contained" fullWidth>
-								Register
+							<Button
+								variant="contained"
+								onClick={() => dispatch(register(name, email, password, phone))}
+							>
+								Login
 							</Button>
-						</form>
+						</Stack>
 					</Paper>
 				</Grid>
 			</Grid>

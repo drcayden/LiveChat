@@ -1,6 +1,9 @@
 import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
+// Import the actions
+// import { LOGIN_SUCCESS, LOGIN_FAILED } from "../actions/types";
+
 const initialState = {
 	token: null,
 	isAuthed: false,
@@ -17,12 +20,22 @@ export const authReducer = createSlice({
 			state.isAuthed = false;
 			state.loading = false;
 		},
-		loginSuccess: (state, action) => {
+		LOGIN_SUCCESS: (state, action) => {
 			state.token = action.payload;
 			state.isAuthed = true;
 			state.loading = false;
 		},
-		loginFailed: (state, action) => {
+		LOGIN_FAILED: (state, action) => {
+			state.token = null;
+			state.isAuthed = false;
+			state.loading = false;
+		},
+		REGISTER_SUCCESS: (state, action) => {
+			state.token = action.payload;
+			state.isAuthed = true;
+			state.loading = false;
+		},
+		REGISTER_FAILED: (state, action) => {
 			state.token = null;
 			state.isAuthed = false;
 			state.loading = false;
@@ -87,8 +100,15 @@ export const authReducer = createSlice({
 	},
 });
 
-export const { loginSuccess, loginFailed, LOGOUT } = authReducer.actions;
+export const {
+	LOGIN_SUCCESS,
+	LOGIN_FAILED,
+	LOGOUT,
+	REGISTER_FAILED,
+	REGISTER_SUCCESS,
+} = authReducer.actions;
 
 export const selectAuth = (state) => state.auth.isAuthed;
+export const selectLoading = (state) => state.auth.loading;
 // export const operation = (state) => state.calc.operation;
 export default authReducer.reducer;

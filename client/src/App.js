@@ -11,10 +11,12 @@ import Chatroom from "./pages/chat/ChatRoom";
 import Profile from "./pages/users/Profile";
 import Support from "./pages/support/Support";
 import ForgotPassword from "./pages/auth/ForgotPassword";
+import PrivateRoute from "./components/PrivateRoute";
 
 // Redux
 import { Provider } from "react-redux";
 import Store from "./Store";
+import { Fragment } from "react";
 
 function App() {
 	return (
@@ -25,9 +27,17 @@ function App() {
 					<Route path="/register" element={<Register />} />
 					<Route path="/login" element={<Login />} />
 					<Route path="/" element={<Home />} />
-					<Route path="/chats" element={<Chats />} />
-					<Route path="/chatroom" element={<Chatroom />} />
-					<Route path="/profile" element={<Profile />} />
+
+					<Route exact path="/chats" element={<PrivateRoute />}>
+						<Route path="/chats" element={<Chats />} />
+					</Route>
+					<Route exact path="/chatroom" element={<PrivateRoute />}>
+						<Route path="/chatroom" element={<Chatroom />} />
+					</Route>
+					<Route exact path="/profile" element={<PrivateRoute />}>
+						<Route path="/profile" element={<Profile />} />
+					</Route>
+
 					<Route path="/support" element={<Support />} />
 					<Route path="/forgotpassword" element={<ForgotPassword />} />
 				</Routes>
