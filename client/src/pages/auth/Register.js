@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { selectAuth } from "../../reducers/authReducer";
 
 import { register } from "../../actions/authActions";
+import { Navigate } from "react-router-dom";
 
 const Register = () => {
 	const isAuthed = useSelector(selectAuth);
@@ -31,6 +32,10 @@ const Register = () => {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [phone, setPhone] = useState("");
+
+	if (isAuthed) {
+		return <Navigate to="/chats" />;
+	}
 
 	return (
 		<Container>
@@ -42,36 +47,38 @@ const Register = () => {
 							<TextField
 								className={styles.textField}
 								label="Name"
+								type="name"
 								onChange={(e) => setName(e.target.value)}
 							/>
 							<TextField
 								className={styles.textField}
 								label="Email"
+								type="email"
 								onChange={(e) => setEmail(e.target.value)}
 							/>
 							<TextField
 								className={styles.textField}
 								label="Password"
+								style
+								type="password"
 								onChange={(e) => setPassword(e.target.value)}
 							/>
 							<TextField
 								className={styles.textField}
 								label="Phone"
+								type="phone"
 								onChange={(e) => setPhone(e.target.value)}
 							/>
 							<ul>
 								<li>
-									<Link to="/forgotpassword">Forgot Password</Link>
-								</li>
-								<li>
-									<Link to="/register">I don't have a account</Link>
+									<Link to="/login">I actually have a account</Link>
 								</li>
 							</ul>
 							<Button
 								variant="contained"
 								onClick={() => dispatch(register(name, email, password, phone))}
 							>
-								Login
+								REGISTER!
 							</Button>
 						</Stack>
 					</Paper>

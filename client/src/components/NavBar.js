@@ -33,7 +33,9 @@ const NavBar = () => {
 		<Box sx={{ flexGrow: 1 }}>
 			<AppBar position="static">
 				<Toolbar>
-					<Typography variant="h4">Blythical</Typography>
+					<Link to="/">
+						<Typography variant="h4">Blythical</Typography>
+					</Link>
 					<Typography variant="button">
 						<ul className={styles.navLinks}>
 							<li>

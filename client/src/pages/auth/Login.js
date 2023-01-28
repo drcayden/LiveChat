@@ -36,13 +36,13 @@ const Login = () => {
 						<Stack className={styles.formFields} spacing={1}>
 							<Typography variant="h5">Login</Typography>
 							<TextField
-								id="email"
+								type="email"
 								className={styles.textField}
 								label="Email"
 								onChange={(e) => setEmail(e.target.value)}
 							/>
 							<TextField
-								id="password"
+								type="password"
 								className={styles.textField}
 								label="Password"
 								onChange={(e) => setPassword(e.target.value)}
@@ -61,9 +61,13 @@ const Login = () => {
 							>
 								Login
 							</Button>
-							<Button variant="contained" onClick={() => dispatch(logout())}>
-								Logout
-							</Button>
+							{/* <Button
+								hidden
+								variant="contained"
+								onClick={() => dispatch(logout())}
+							>
+								Reset session data and logout.
+							</Button> */}
 						</Stack>
 					</Paper>
 				</Grid>

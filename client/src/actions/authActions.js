@@ -5,10 +5,7 @@ import {
 	LOGIN_SUCCESS,
 	REGISTER_FAILED,
 	REGISTER_SUCCESS,
-} from "../reducers/authReducer";
-
-// Import types
-// import { LOGIN_SUCCESS, LOGIN_FAILED } from "./types";
+} from "./types";
 
 export const login = (email, password) => async (dispatch) => {
 	const config = {

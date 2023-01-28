@@ -8,7 +8,8 @@
 	margin-right: 5px;
 }
 
-.navLinks li a {
+a {
 	color: inherit;
 	text-decoration: none;
+	cursor: pointer;
 }
