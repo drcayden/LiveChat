@@ -5,7 +5,29 @@ import {
 	LOGIN_SUCCESS,
 	REGISTER_FAILED,
 	REGISTER_SUCCESS,
+	GETUSERINFO_SUCCESS,
+	AUTH_FAILED,
 } from "./types";
+import { setToken } from "../util/setToken";
+
+export const getUserInfo = (token) => async (dispatch) => {
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	}
+
+	try {
+		const res = await axios.get("/api/auth");
+		dispatch({
+			type: GETUSERINFO_SUCCESS,
+			payload: res.data,
+		});
+	} catch (err) {
+		console.error(err.response.data);
+		dispatch({
+			type: AUTH_FAILED,
+		});
+	}
+};
 
 export const login = (email, password) => async (dispatch) => {
 	const config = {
@@ -25,7 +47,7 @@ export const login = (email, password) => async (dispatch) => {
 			payload: token,
 		});
 	} catch (err) {
-		console.log(err.response.data);
+		console.error(err.response.data);
 		dispatch({
 			type: LOGIN_FAILED,
 		});
@@ -57,7 +79,7 @@ export const register =
 				payload: token,
 			});
 		} catch (err) {
-			console.log(err.response.data);
+			console.error(err.response.data);
 			dispatch({
 				type: REGISTER_FAILED,
 			});
