@@ -5,6 +5,20 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const config = require("config");
 const User = require("../../models/User");
+const auth = require("../../middleware/auth");
+
+// route: GET /api/auth
+// Private access
+
+router.get("/", auth, async (req, res) => {
+	try {
+		const user = await User.findById(req.user.id).select("-password");
+		res.json(user);
+	} catch (err) {
+		console.error(err.message);
+		res.status(500).send("Internal Server Error");
+	}
+});
 
 // route: POST api/auth
 // Public access
@@ -62,8 +76,7 @@ router.post(
 				}
 			);
 		} catch (err) {
-			console.log("Error: ", err.message);
-			console.error(err);
+			console.error(err.message);
 
 			res.status(500).send("Internal Server Error");
 		}
