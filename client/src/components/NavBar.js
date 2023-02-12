@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useEffect } from "react";
 import { Typography, Toolbar, Box, AppBar } from "@mui/material";
 import { Link } from "react-router-dom";
 
@@ -7,7 +7,7 @@ import styles from "./styles/navbar.module.css";
 import { useDispatch, useSelector } from "react-redux";
 import { selectAuth } from "../reducers/authReducer";
 
-import { logout } from "../actions/authActions";
+import { getUserInfo, logout } from "../actions/authActions";
 
 const NavBar = () => {
 	const isAuthed = useSelector(selectAuth);
@@ -18,9 +18,10 @@ const NavBar = () => {
 	};
 
 	const pagesAuth = [
-		<Link to="/chats">Find a Chat Room</Link>,
-		<Link to="/chatroom">Join a Chat Room</Link>,
+		<Link to="/chats">Find Chat</Link>,
+		<Link to="/chatroom">Join Chat</Link>,
 		<Link to="/profile">Profile</Link>,
+		<Link to="/appdownload">GET THE APP!</Link>,
 		<a onClick={() => onLogoutClick()}>Logout</a>,
 	];
 
@@ -29,18 +30,18 @@ const NavBar = () => {
 		<Link to="/register">Register</Link>,
 	];
 
+	dispatch(getUserInfo());
+
 	return (
 		<Box sx={{ flexGrow: 1 }}>
-			<AppBar position="static">
+			{/* Position: Static, Position: Sticky, Position: Fixed */}
+			<AppBar position="fixed" className={styles.navBar}>
 				<Toolbar>
 					<Link to="/">
 						<Typography variant="h4">Blythical</Typography>
 					</Link>
 					<Typography variant="button">
 						<ul className={styles.navLinks}>
-							<li>
-								<Link to="/">Home</Link>
-							</li>
 							{isAuthed
 								? pagesAuth.map((page) => {
 										return <li>{page}</li>;

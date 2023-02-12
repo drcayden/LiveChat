@@ -1,0 +1,25 @@
+.chatsPage {
+	height: 100%;
+	width: 100%;
+	margin-top: 64px;
+	padding: 0;
+}
+
+.welcomeSection {
+	background-color: aqua;
+	height: 10%;
+	padding: 16px;
+}
+
+.privateSection {
+	background-color: yellowgreen;
+	height: 40%;
+	overflow-y: scroll;
+}
+
+.publicSection {
+	background-color: orangered;
+	height: 40%;
+	padding: 16px;
+	overflow-y: scroll;
+}

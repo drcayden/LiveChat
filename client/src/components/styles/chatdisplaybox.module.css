@@ -1,0 +1,17 @@
+.baseDiv {
+	background-color: rgb(60, 251, 251);
+	margin: 5px;
+	padding: 10px;
+}
+
+.chatTitle {
+	font-size: 26px;
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+
+.chatSubTitle {
+	font-size: 20px;
+	margin-top: 5px;
+	margin-bottom: 5px;
+}

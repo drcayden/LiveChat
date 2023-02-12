@@ -10,13 +10,16 @@ import {
 } from "./types";
 import { setToken } from "../util/setToken";
 
-export const getUserInfo = (token) => async (dispatch) => {
+export const getUserInfo = () => async (dispatch) => {
 	if (localStorage.token) {
 		setToken(localStorage.token);
+	} else {
+		setToken(null);
 	}
 
 	try {
 		const res = await axios.get("/api/auth");
+		console.log(res.status);
 		dispatch({
 			type: GETUSERINFO_SUCCESS,
 			payload: res.data,
@@ -46,6 +49,8 @@ export const login = (email, password) => async (dispatch) => {
 			type: LOGIN_SUCCESS,
 			payload: token,
 		});
+
+		dispatch(getUserInfo());
 	} catch (err) {
 		console.error(err.response.data);
 		dispatch({
@@ -78,6 +83,8 @@ export const register =
 				type: REGISTER_SUCCESS,
 				payload: token,
 			});
+
+			dispatch(getUserInfo());
 		} catch (err) {
 			console.error(err.response.data);
 			dispatch({
