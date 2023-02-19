@@ -100,7 +100,7 @@ const Chats = () => {
 
 	return (
 		<>
-			<Grid container spacing={0} className={styles.chatsPage}>
+			<Grid container className={styles.chatsPage}>
 				{/* Top information section - background yellow*/}
 				<Grid item xs={12} className={styles.welcomeSection}>
 					<Typography variant="h4">Welcome Message</Typography>
@@ -113,6 +113,7 @@ const Chats = () => {
 				{/* Public Chats */}
 				<Grid item xs={12} className={styles.publicSection}>
 					<Typography variant="h4">Public Chats</Typography>
+					<ChatDisplayBox chat={dummyData} />
 				</Grid>
 			</Grid>
 		</>
