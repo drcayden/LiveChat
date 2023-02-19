@@ -61,8 +61,8 @@ export const authReducer = createSlice({
 			state.token = null;
 			state.isAuthed = false;
 			state.loading = false;
-			localStorage.removeItem("isAuthed");
 			state.user = null;
+			localStorage.removeItem("isAuthed");
 			localStorage.removeItem("token");
 		},
 	},
@@ -78,5 +78,6 @@ export const {
 
 export const selectAuth = (state) => state.auth.isAuthed;
 export const selectLoading = (state) => state.auth.loading;
+export const selectUser = (state) => state.auth.user;
 // export const operation = (state) => state.calc.operation;
 export default authReducer.reducer;

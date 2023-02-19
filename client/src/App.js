@@ -14,9 +14,12 @@ import ForgotPassword from "./pages/auth/ForgotPassword";
 import PrivateRoute from "./components/PrivateRoute";
 
 // Redux
-import { Provider } from "react-redux";
+import { Provider, useDispatch } from "react-redux";
 import Store from "./Store";
 import { Fragment } from "react";
+import { getUserInfo } from "./actions/authActions";
+import AppDownload from "./pages/app/AppDownload";
+import PageNotFound from "./pages/error/PageNotFound";
 
 function App() {
 	return (
@@ -37,9 +40,14 @@ function App() {
 					<Route exact path="/profile" element={<PrivateRoute />}>
 						<Route path="/profile" element={<Profile />} />
 					</Route>
+					<Route exact path="/appdownload" element={<PrivateRoute />}>
+						<Route path="/appdownload" element={<AppDownload />} />
+					</Route>
 
 					<Route path="/support" element={<Support />} />
 					<Route path="/forgotpassword" element={<ForgotPassword />} />
+
+					<Route path="*" element={<PageNotFound />} />
 				</Routes>
 			</Router>
 		</Provider>

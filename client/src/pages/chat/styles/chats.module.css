@@ -1,0 +1,21 @@
+.chatsPage {
+	height: 100%;
+	width: 100%;
+}
+
+.welcomeSection {
+	height: 20%;
+	padding: 16px;
+	padding-top: 80px;
+}
+
+.privateSection {
+	min-height: 40%;
+	padding: 16px;
+	background-color: #ececec;
+}
+
+.publicSection {
+	min-height: 40%;
+	padding: 16px;
+}

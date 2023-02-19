@@ -59,7 +59,6 @@ const Register = () => {
 							<TextField
 								className={styles.textField}
 								label="Password"
-								style
 								type="password"
 								onChange={(e) => setPassword(e.target.value)}
 							/>

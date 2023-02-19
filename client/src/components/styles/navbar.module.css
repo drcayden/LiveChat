@@ -13,3 +13,7 @@ a {
 	text-decoration: none;
 	cursor: pointer;
 }
+
+.navLinks button {
+	color: inherit;
+}
