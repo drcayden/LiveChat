@@ -8,6 +8,7 @@ const User = require("../../models/User");
 
 // route: POST api/users
 // Public access
+// Create a new user (with balloons or confetti)
 
 router.post(
 	"/",

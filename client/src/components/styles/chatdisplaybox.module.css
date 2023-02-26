@@ -19,16 +19,16 @@
 }
 
 .chatTitle {
-	font-size: 26px;
-	margin-top: 5px;
-	margin-bottom: 5px;
+	font-size: 20px;
+	margin-top: 0px;
+	margin-bottom: 7px;
 	height: 20%;
 }
 
 .chatSubTitle {
-	font-size: 20px;
-	margin-top: 5px;
-	margin-bottom: 5px;
+	font-size: 16px;
+	margin-top: 7px;
+	margin-bottom: 0px;
 	min-height: 55%;
 	max-height: 55%;
 }
