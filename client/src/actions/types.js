@@ -5,3 +5,5 @@ export const REGISTER_FAILED = "auth/REGISTER_FAILED";
 export const LOGOUT = "auth/LOGOUT";
 export const GETUSERINFO_SUCCESS = "auth/GETUSERINFO_SUCCESS";
 export const AUTH_FAILED = "auth/AUTH_FAILED";
+export const CHAT_SUCCESS = "chat/CHAT_SUCCESS";
+export const CHAT_FAILED = "chat/CHAT_FAILED";

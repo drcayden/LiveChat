@@ -28,10 +28,16 @@ router.post(
 			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
 		}
 
-		const { chat_name, publicity } = req.body;
+		const { chat_name, chat_description, publicity } = req.body;
 
 		try {
-			let chat = new Chat({ chat_name, chat_admin, publicity, users });
+			let chat = new Chat({
+				chat_name,
+				chat_admin,
+				chat_description,
+				publicity,
+				users,
+			});
 			result = await chat.save();
 
 			return res.status(200).json({ chat });
@@ -45,7 +51,8 @@ router.post(
 );
 
 // Add a user to a chat
-// Private
+// route: PUT api/chat/:chatID/addUser
+// Private access
 router.put(
 	"/:chatId/addUser",
 	auth,
@@ -76,11 +83,9 @@ router.put(
 
 			users.forEach((user) => {
 				if (chat.users.includes(user)) {
-					return res
-						.status(400)
-						.json({
-							errors: [{ msg: "One or more users are already in chat" }],
-						});
+					return res.status(400).json({
+						errors: [{ msg: "One or more users are already in chat" }],
+					});
 				}
 			});
 
@@ -99,8 +104,9 @@ router.put(
 	}
 );
 
-// Remove a person from a chat
-// Private
+// route: PUT /api/chat/:chatID/removeUser
+// Remove a user from a chat
+// Private access
 
 router.put(
 	"/:chatId/removeUser",
@@ -163,8 +169,9 @@ router.put(
 	}
 );
 
+// @route: GET /api/chat
 // Get all chats for current user
-// Private
+// Private access
 
 router.get("/", auth, async (req, res) => {
 	const currentUser = req.user.id;
@@ -177,6 +184,10 @@ router.get("/", auth, async (req, res) => {
 		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
 	}
 });
+
+// ROUTE: GET /api/chat/search/:chatName
+// Private access
+// Search for a chat
 
 router.get("/search/:chatName", auth, async (req, res) => {
 	const chatName = req.params.chatName;

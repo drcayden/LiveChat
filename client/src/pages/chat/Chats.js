@@ -7,16 +7,34 @@ import { selectUser } from "../../reducers/authReducer";
 import ChatDisplayBox from "../../components/common/ChatDisplayBox";
 
 import styles from "./styles/chats.module.css";
+import { getAllChats } from "../../actions/chatActions";
+import { selectChats } from "../../reducers/chatReducer";
 
 const Chats = () => {
 	const dispatch = useDispatch();
 	const user = useSelector(selectUser);
+	const chat = useSelector(selectChats);
+
+	const [chatList, setChatList] = useState([]);
 
 	const [welcomeMessage, setWelcomeMessage] = useState("Welcome Back!");
 
 	useEffect(() => {
+		dispatch(getAllChats());
+	}, []);
+
+	useEffect(() => {
 		setWelcomeMessage(formatWelcomeMessage());
 	}, [user]);
+
+	useEffect(() => {
+		if (chat.chats !== undefined) {
+			setChatList(chat.chats);
+			console.log("cwyidy");
+		}
+		console.log(chatList);
+		console.log(chat.chats);
+	}, [chat]);
 
 	const formatWelcomeMessage = () => {
 		if (!user) return "Welcome Back!";
@@ -35,69 +53,6 @@ const Chats = () => {
 		return `Good night, ${user.full_name}`;
 	};
 
-	const dummyData = [
-		{
-			chatName: "Chat Name",
-			chatDescription: "Chat Description",
-			userList: [
-				{
-					name: "User One",
-				},
-				{
-					name: "User",
-				},
-				{
-					name: "Cayden Dev",
-				},
-			],
-		},
-		{
-			chatName: "Chat Name Two",
-			chatDescription: "Chat Description Two",
-			userList: [
-				{
-					name: "User One",
-				},
-			],
-		},
-		{
-			chatName: "Chat Name Two",
-			chatDescription: "Chat Description Two",
-			userList: [
-				{
-					name: "User One",
-				},
-			],
-		},
-		{
-			chatName: "Chat Name Two",
-			chatDescription: "Chat Description Two",
-			userList: [
-				{
-					name: "User One",
-				},
-			],
-		},
-		{
-			chatName: "Chat Name Two",
-			chatDescription: "Chat Description Two",
-			userList: [
-				{
-					name: "User One",
-				},
-			],
-		},
-		{
-			chatName: "Chat Name Two",
-			chatDescription: "Chat Description Two",
-			userList: [
-				{
-					name: "User One",
-				},
-			],
-		},
-	];
-
 	return (
 		<>
 			<Grid container className={styles.chatsPage}>
@@ -107,13 +62,13 @@ const Chats = () => {
 				</Grid>
 				{/* Private Chats */}
 				<Grid item xs={12} className={styles.privateSection}>
-					<Typography variant="h4">Private Chats</Typography>
-					<ChatDisplayBox chat={dummyData} />
+					<Typography variant="h4">My Chats</Typography>
+					<ChatDisplayBox chat={chatList} />
 				</Grid>
 				{/* Public Chats */}
 				<Grid item xs={12} className={styles.publicSection}>
 					<Typography variant="h4">Public Chats</Typography>
-					<ChatDisplayBox chat={dummyData} />
+					{/* <ChatDisplayBox chat={} /> */}
 				</Grid>
 			</Grid>
 		</>

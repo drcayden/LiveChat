@@ -1,9 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
-// Import the actions
-// import { LOGIN_SUCCESS, LOGIN_FAILED } from "../actions/types";
-
 const initialState = {
 	token: localStorage.getItem("token"),
 	isAuthed: localStorage.getItem("isAuthed") || false,
@@ -79,5 +76,5 @@ export const {
 export const selectAuth = (state) => state.auth.isAuthed;
 export const selectLoading = (state) => state.auth.loading;
 export const selectUser = (state) => state.auth.user;
-// export const operation = (state) => state.calc.operation;
+
 export default authReducer.reducer;

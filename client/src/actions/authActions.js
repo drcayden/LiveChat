@@ -19,13 +19,11 @@ export const getUserInfo = () => async (dispatch) => {
 
 	try {
 		const res = await axios.get("/api/auth");
-		console.log(res.status);
 		dispatch({
 			type: GETUSERINFO_SUCCESS,
 			payload: res.data,
 		});
 	} catch (err) {
-		console.error(err.response.data);
 		dispatch({
 			type: AUTH_FAILED,
 		});

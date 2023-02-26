@@ -17,9 +17,12 @@ const ChatSchema = new Schema({
 		ref: "user",
 		required: true,
 	},
-	latest_message: {
-		type: Schema.Types.ObjectId,
-		ref: "message",
+	// latest_message: {
+	// 	type: Schema.Types.ObjectId,
+	// 	ref: "message",
+	// },
+	chat_description: {
+		type: String,
 	},
 	publicity: {
 		type: Boolean,

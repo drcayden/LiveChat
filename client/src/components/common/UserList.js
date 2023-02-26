@@ -1,14 +1,20 @@
 import React from "react";
 import styles from "../styles/userList.module.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-const UserList = ({ userList }) => {
+const UserList = ({ users, publicity }) => {
 	return (
 		<div className={styles.userList}>
-			{userList.map((user) => {
+			{!publicity && (
+				<div className={styles.userIcon}>
+					<FontAwesomeIcon icon="fa-solid fa-user-lock" />
+				</div>
+			)}
+			{users.map((user) => {
 				return (
 					<div className={styles.userIcon}>
-						{user.name.split(" ")[0][0]}
-						{user.name.split(" ")[1] ? user.name.split(" ")[1][0] : "."}
+						{user.split(" ")[0][0]}
+						{user.split(" ")[1] ? user.split(" ")[1][0] : "."}
 					</div>
 				);
 			})}
