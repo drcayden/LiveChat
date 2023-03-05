@@ -24,14 +24,6 @@ router.post(
 		const chat_admin = req.user.id;
 		const users = [chat_admin];
 
-		// const chat_admin = req.user.id;
-		// const users = [
-		// 	{
-		// 		userId: chat_admin,
-		// 		userName: req.user.full_name,
-		// 	},
-		// ];
-
 		if (!chat_admin) {
 			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
 		}
