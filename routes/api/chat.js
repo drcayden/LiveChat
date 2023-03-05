@@ -185,6 +185,24 @@ router.get("/", auth, async (req, res) => {
 	}
 });
 
+// @route: GET /api/chat/public
+// Get all public chats that are not the users chats
+// Private access
+
+router.get("/public", auth, async (req, res) => {
+	const currentUser = req.user.id;
+
+	try {
+		let chats = await Chat.find({ publicity: true });
+		chats = chats.filter((chat) => !chat.users.includes(currentUser));
+
+		return res.status(200).json({ chats });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});
+
 // ROUTE: GET /api/chat/search/:chatName
 // Private access
 // Search for a chat

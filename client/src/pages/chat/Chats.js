@@ -21,8 +21,15 @@ import { selectUser } from "../../reducers/authReducer";
 import ChatDisplayBox from "../../components/common/ChatDisplayBox";
 
 import styles from "./styles/chats.module.css";
-import { getAllChats, createNewChat } from "../../actions/chatActions";
-import { selectChats } from "../../reducers/chatReducer";
+import {
+	getAllPrivateChats,
+	createNewChat,
+	getAllPublicChats,
+} from "../../actions/chatActions";
+import {
+	selectPrivateChats,
+	selectPublicChats,
+} from "../../reducers/chatReducer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import CreateChatDialog from "../../components/common/CreateChatDialog";
 
@@ -30,15 +37,26 @@ const Chats = () => {
 	const dispatch = useDispatch();
 	const user = useSelector(selectUser);
 
-	const [chatList, setChatList] = useState([]);
 	useEffect(() => {
-		dispatch(getAllChats());
+		dispatch(getAllPrivateChats());
+		dispatch(getAllPublicChats());
 	}, []);
-	const chats = useSelector(selectChats);
+
+	// Private Chats
+	const [privateChatList, setPrivateChatList] = useState([]);
+	const privateChats = useSelector(selectPrivateChats);
 
 	useEffect(() => {
-		setChatList(chats);
-	}, [chats]);
+		setPrivateChatList(privateChats);
+	}, [privateChats]);
+
+	// Public Chats
+	const [publicChatList, setPublicChatList] = useState([]);
+	const publicChats = useSelector(selectPublicChats);
+
+	useEffect(() => {
+		setPublicChatList(publicChats);
+	}, [publicChats]);
 
 	const [welcomeMessage, setWelcomeMessage] = useState("Welcome Back!");
 
@@ -103,12 +121,12 @@ const Chats = () => {
 				{/* Private Chats */}
 				<Grid item xs={12} className={styles.privateSection}>
 					<Typography variant="h4">My Chats</Typography>
-					{chatList && <ChatDisplayBox displayChats={chatList} />}
+					{privateChatList && <ChatDisplayBox displayChats={privateChatList} />}
 				</Grid>
 				{/* Public Chats */}
 				<Grid item xs={12} className={styles.publicSection}>
 					<Typography variant="h4">Public Chats</Typography>
-					{/* <ChatDisplayBox chat={} /> */}
+					{publicChatList && <ChatDisplayBox displayChats={publicChatList} />}
 				</Grid>
 			</Grid>
 			<Dialog open={createChatOpen} onClose={handleCCClose}>

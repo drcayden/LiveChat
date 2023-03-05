@@ -6,5 +6,7 @@ export const LOGOUT = "auth/LOGOUT";
 export const GETUSERINFO_SUCCESS = "auth/GETUSERINFO_SUCCESS";
 export const AUTH_FAILED = "auth/AUTH_FAILED";
 export const CHAT_SUCCESS = "chat/CHAT_SUCCESS";
+export const PUBLIC_CHAT_SUCCESS = "chat/PUBLIC_CHAT_SUCCESS";
+export const PUBLIC_CHAT_FAILED = "chat/PUBLIC_CHAT_FAILED";
 export const CHAT_CREATION_SUCCESS = "chat/CHAT_CREATION_SUCCESS";
 export const CHAT_FAILED = "chat/CHAT_FAILED";

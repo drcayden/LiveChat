@@ -1,8 +1,14 @@
 import axios from "axios";
-import { CHAT_SUCCESS, CHAT_FAILED, CHAT_CREATION_SUCCESS } from "./types";
+import {
+	CHAT_SUCCESS,
+	CHAT_FAILED,
+	CHAT_CREATION_SUCCESS,
+	PUBLIC_CHAT_SUCCESS,
+	PUBLIC_CHAT_FAILED,
+} from "./types";
 import { setToken } from "../util/setToken";
 
-export const getAllChats = () => async (dispatch) => {
+export const getAllPrivateChats = () => async (dispatch) => {
 	if (localStorage.token) {
 		setToken(localStorage.token);
 	} else {
@@ -18,6 +24,26 @@ export const getAllChats = () => async (dispatch) => {
 	} catch (err) {
 		dispatch({
 			type: CHAT_FAILED,
+		});
+	}
+};
+
+export const getAllPublicChats = () => async (dispatch) => {
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	try {
+		const res = await axios.get("/api/chat/public");
+		dispatch({
+			type: PUBLIC_CHAT_SUCCESS,
+			payload: res.data.chats,
+		});
+	} catch (err) {
+		dispatch({
+			type: PUBLIC_CHAT_FAILED,
 		});
 	}
 };
