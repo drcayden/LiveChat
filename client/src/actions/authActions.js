@@ -50,7 +50,6 @@ export const login = (email, password) => async (dispatch) => {
 
 		dispatch(getUserInfo());
 	} catch (err) {
-		console.error(err.response.data);
 		dispatch({
 			type: LOGIN_FAILED,
 		});
@@ -84,7 +83,6 @@ export const register =
 
 			dispatch(getUserInfo());
 		} catch (err) {
-			console.error(err.response.data);
 			dispatch({
 				type: REGISTER_FAILED,
 			});

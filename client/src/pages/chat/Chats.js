@@ -1,40 +1,73 @@
 import React, { useState, useEffect } from "react";
 
-import { Grid, Typography } from "@mui/material";
+import {
+	Grid,
+	Typography,
+	IconButton,
+	Dialog,
+	DialogActions,
+	DialogContent,
+	DialogContentText,
+	DialogTitle,
+	Button,
+	TextField,
+	Checkbox,
+	FormGroup,
+	FormControlLabel,
+} from "@mui/material";
 
 import { useDispatch, useSelector } from "react-redux";
 import { selectUser } from "../../reducers/authReducer";
 import ChatDisplayBox from "../../components/common/ChatDisplayBox";
 
 import styles from "./styles/chats.module.css";
-import { getAllChats } from "../../actions/chatActions";
+import { getAllChats, createNewChat } from "../../actions/chatActions";
 import { selectChats } from "../../reducers/chatReducer";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import CreateChatDialog from "../../components/common/CreateChatDialog";
 
 const Chats = () => {
 	const dispatch = useDispatch();
 	const user = useSelector(selectUser);
-	const chat = useSelector(selectChats);
 
 	const [chatList, setChatList] = useState([]);
-
-	const [welcomeMessage, setWelcomeMessage] = useState("Welcome Back!");
-
 	useEffect(() => {
 		dispatch(getAllChats());
 	}, []);
+	const chats = useSelector(selectChats);
+
+	useEffect(() => {
+		setChatList(chats);
+	}, [chats]);
+
+	const [welcomeMessage, setWelcomeMessage] = useState("Welcome Back!");
+
+	const [createChatOpen, setCreateChatOpen] = useState(false);
+
+	const [chatName, setChatName] = useState("");
+	const [chatDescription, setChatDescription] = useState("");
+	const [chatPublicity, setChatPublicity] = useState(false);
+
+	const handleCCOpen = () => {
+		setCreateChatOpen(true);
+	};
+
+	const handleCCClose = () => {
+		setCreateChatOpen(false);
+	};
+
+	const handleCCSubmit = () => {
+		if (chatName === "") {
+			alert("Chat name cannot be empty!");
+			return;
+		}
+		dispatch(createNewChat(chatName, chatDescription, chatPublicity));
+		handleCCClose();
+	};
 
 	useEffect(() => {
 		setWelcomeMessage(formatWelcomeMessage());
 	}, [user]);
-
-	useEffect(() => {
-		if (chat.chats !== undefined) {
-			setChatList(chat.chats);
-			console.log("cwyidy");
-		}
-		console.log(chatList);
-		console.log(chat.chats);
-	}, [chat]);
 
 	const formatWelcomeMessage = () => {
 		if (!user) return "Welcome Back!";
@@ -58,12 +91,19 @@ const Chats = () => {
 			<Grid container className={styles.chatsPage}>
 				{/* Top information section - background yellow*/}
 				<Grid item xs={12} className={styles.welcomeSection}>
-					<Typography variant="h4">Welcome Message</Typography>
+					<Typography variant="h4">{welcomeMessage}</Typography>
+					<IconButton
+						aria-label="create"
+						className={styles.createChat}
+						onClick={() => handleCCOpen()}
+					>
+						<FontAwesomeIcon icon="fa-solid fa-plus" />
+					</IconButton>
 				</Grid>
 				{/* Private Chats */}
 				<Grid item xs={12} className={styles.privateSection}>
 					<Typography variant="h4">My Chats</Typography>
-					<ChatDisplayBox chat={chatList} />
+					{chatList && <ChatDisplayBox displayChats={chatList} />}
 				</Grid>
 				{/* Public Chats */}
 				<Grid item xs={12} className={styles.publicSection}>
@@ -71,6 +111,39 @@ const Chats = () => {
 					{/* <ChatDisplayBox chat={} /> */}
 				</Grid>
 			</Grid>
+			<Dialog open={createChatOpen} onClose={handleCCClose}>
+				<DialogTitle>Create a new chat!</DialogTitle>
+				<DialogContent>
+					<FormGroup>
+						<TextField
+							id="chat_name"
+							label="Chat Name"
+							required
+							type="text"
+							fullWidth
+							variant="standard"
+							onChange={(e) => setChatName(e.target.value)}
+						/>
+						<TextField
+							id="chat_description"
+							label="Description"
+							type="text"
+							fullWidth
+							variant="standard"
+							onChange={(e) => setChatDescription(e.target.value)}
+						/>
+						<FormControlLabel
+							control={<Checkbox defaultChecked />}
+							label="Private"
+							onChange={(e) => setChatPublicity(e.target.checked)}
+						/>
+					</FormGroup>
+				</DialogContent>
+				<DialogActions>
+					<Button onClick={handleCCClose}>Cancel</Button>
+					<Button onClick={handleCCSubmit}>Submit</Button>
+				</DialogActions>
+			</Dialog>
 		</>
 	);
 };

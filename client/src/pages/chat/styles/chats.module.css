@@ -7,6 +7,9 @@
 	height: 20%;
 	padding: 16px;
 	padding-top: 80px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between
 }
 
 .privateSection {
@@ -18,4 +21,9 @@
 .publicSection {
 	min-height: 40%;
 	padding: 16px;
+}
+
+.createChat {
+	border-color: #000000;
+	border: 1px;
 }
