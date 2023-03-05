@@ -24,6 +24,14 @@ router.post(
 		const chat_admin = req.user.id;
 		const users = [chat_admin];
 
+		// const chat_admin = req.user.id;
+		// const users = [
+		// 	{
+		// 		userId: chat_admin,
+		// 		userName: req.user.full_name,
+		// 	},
+		// ];
+
 		if (!chat_admin) {
 			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
 		}
@@ -178,6 +186,24 @@ router.get("/", auth, async (req, res) => {
 
 	try {
 		let chats = await Chat.find({ users: currentUser });
+		return res.status(200).json({ chats });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});
+
+// @route: GET /api/chat/public
+// Get all public chats that are not the users chats
+// Private access
+
+router.get("/public", auth, async (req, res) => {
+	const currentUser = req.user.id;
+
+	try {
+		let chats = await Chat.find({ publicity: true });
+		chats = chats.filter((chat) => !chat.users.includes(currentUser));
+
 		return res.status(200).json({ chats });
 	} catch (err) {
 		console.error(err);

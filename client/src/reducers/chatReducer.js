@@ -2,7 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
 const initialState = {
-	chats: [],
+	privateChats: [],
+	publicChats: [],
 	loading: true,
 };
 
@@ -12,15 +13,23 @@ export const chatReducer = createSlice({
 	reducers: {
 		CHAT_SUCCESS: (state, action) => {
 			state.loading = false;
-			state.chats = action.payload;
+			state.privateChats = action.payload;
+		},
+		PUBLIC_CHAT_SUCCESS: (state, action) => {
+			state.loading = false;
+			state.publicChats = action.payload;
 		},
 		CHAT_CREATION_SUCCESS: (state, action) => {
 			state.loading = false;
-			state.chats = [action.payload, ...state.chats];
+			state.privateChats = [action.payload, ...state.privateChats];
 		},
 		CHAT_FAILED: (state, action) => {
 			state.loading = false;
-			state.chats = [];
+			state.privateChats = [];
+		},
+		PUBLIC_CHAT_FAILED: (state, action) => {
+			state.loading = false;
+			state.publicChats = [];
 		},
 	},
 });
@@ -28,5 +37,6 @@ export const chatReducer = createSlice({
 export const { CHAT_SUCCESS, CHAT_FAILED } = chatReducer.actions;
 
 export const selectLoading = (state) => state.chat.loading;
-export const selectChats = (state) => state.chat.chats;
+export const selectPrivateChats = (state) => state.chat.privateChats;
+export const selectPublicChats = (state) => state.chat.publicChats;
 export default chatReducer.reducer;
