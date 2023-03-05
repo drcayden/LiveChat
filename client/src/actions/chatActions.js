@@ -1,5 +1,5 @@
 import axios from "axios";
-import { CHAT_SUCCESS, CHAT_FAILED } from "./types";
+import { CHAT_SUCCESS, CHAT_FAILED, CHAT_CREATION_SUCCESS } from "./types";
 import { setToken } from "../util/setToken";
 
 export const getAllChats = () => async (dispatch) => {
@@ -11,10 +11,9 @@ export const getAllChats = () => async (dispatch) => {
 
 	try {
 		const res = await axios.get("/api/chat");
-		console.log(res.data);
 		dispatch({
 			type: CHAT_SUCCESS,
-			payload: res.data,
+			payload: res.data.chats,
 		});
 	} catch (err) {
 		dispatch({
@@ -22,3 +21,32 @@ export const getAllChats = () => async (dispatch) => {
 		});
 	}
 };
+
+export const createNewChat =
+	(chat_name, chat_description, publicity) => async (dispatch) => {
+		const config = {
+			headers: {
+				"Content-Type": "application/json",
+			},
+		};
+
+		if (localStorage.token) {
+			setToken(localStorage.token);
+		} else {
+			setToken(null);
+		}
+
+		const body = JSON.stringify({ chat_name, chat_description, publicity });
+
+		try {
+			const res = await axios.post("/api/chat", body, config);
+			dispatch({
+				type: CHAT_CREATION_SUCCESS,
+				payload: res.data.chat,
+			});
+		} catch (err) {
+			dispatch({
+				type: CHAT_FAILED,
+			});
+		}
+	};

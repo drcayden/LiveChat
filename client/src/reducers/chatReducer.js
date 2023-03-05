@@ -13,7 +13,10 @@ export const chatReducer = createSlice({
 		CHAT_SUCCESS: (state, action) => {
 			state.loading = false;
 			state.chats = action.payload;
-			console.log(state.chats);
+		},
+		CHAT_CREATION_SUCCESS: (state, action) => {
+			state.loading = false;
+			state.chats = [action.payload, ...state.chats];
 		},
 		CHAT_FAILED: (state, action) => {
 			state.loading = false;

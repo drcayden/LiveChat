@@ -38,16 +38,16 @@ const NavBar = () => {
 			<AppBar position="fixed" className={styles.navBar}>
 				<Toolbar>
 					<Link to="/">
-						<Typography variant="h4">Blythical</Typography>
+						<Typography variant="h4">LiveChat</Typography>
 					</Link>
 					<Typography variant="button">
 						<ul className={styles.navLinks}>
 							{isAuthed
-								? pagesAuth.map((page) => {
-										return <li>{page}</li>;
+								? pagesAuth.map((page, index) => {
+										return <li key={index}>{page}</li>;
 								  })
-								: pagesUnauth.map((page) => {
-										return <li>{page}</li>;
+								: pagesUnauth.map((page, index) => {
+										return <li key={index}>{page}</li>;
 								  })}
 						</ul>
 					</Typography>
