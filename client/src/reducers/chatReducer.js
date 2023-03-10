@@ -15,6 +15,9 @@ export const chatReducer = createSlice({
 			state.loading = false;
 			state.privateChats = action.payload;
 		},
+		CHAT_FAILED: (state, action) => {
+			state.loading = false;
+		},
 		PUBLIC_CHAT_SUCCESS: (state, action) => {
 			state.loading = false;
 			state.publicChats = action.payload;
@@ -23,13 +26,23 @@ export const chatReducer = createSlice({
 			state.loading = false;
 			state.privateChats = [action.payload, ...state.privateChats];
 		},
-		CHAT_FAILED: (state, action) => {
+		CHAT_CREATION_FAILED: (state, action) => {
 			state.loading = false;
-			state.privateChats = [];
 		},
 		PUBLIC_CHAT_FAILED: (state, action) => {
 			state.loading = false;
-			state.publicChats = [];
+		},
+		CHAT_USERADD_SUCESSS: (state, action) => {
+			state.loading = false;
+		},
+		CHAT_USERADD_FAILED: (state, action) => {
+			state.loading = false;
+		},
+		CHAT_USERGONE_SUCESSS: (state, action) => {
+			state.loading = false;
+		},
+		CHAT_USERGONE_FAILED: (state, action) => {
+			state.loading = false;
 		},
 	},
 });

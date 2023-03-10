@@ -3,8 +3,13 @@ import {
 	CHAT_SUCCESS,
 	CHAT_FAILED,
 	CHAT_CREATION_SUCCESS,
+	CHAT_CREATION_FAILED,
 	PUBLIC_CHAT_SUCCESS,
 	PUBLIC_CHAT_FAILED,
+	CHAT_USERADD_SUCCESS,
+	CHAT_USERADD_FAILED,
+	CHAT_USERGONE_SUCCESS,
+	CHAT_USERGONE_FAILED,
 } from "./types";
 import { setToken } from "../util/setToken";
 
@@ -72,7 +77,68 @@ export const createNewChat =
 			});
 		} catch (err) {
 			dispatch({
-				type: CHAT_FAILED,
+				type: CHAT_CREATION_FAILED,
+			});
+		}
+	};
+
+export const addUserToChat = (chat_id, users) => async (dispatch) => {
+	const config = {
+		headers: {
+			"Content-Type": "application/json",
+		},
+	};
+
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	const body = JSON.stringify({ users });
+
+	try {
+		const res = await axios.put(`/api/chat/${chat_id}/addUser`, body, config);
+		dispatch({
+			type: CHAT_USERADD_SUCCESS,
+			payload: res.data.chat,
+		});
+	} catch (err) {
+		dispatch({
+			type: CHAT_USERADD_FAILED,
+		});
+	}
+};
+
+export const removeUserFromChat =
+	(chat_id, selectedUser) => async (dispatch) => {
+		const config = {
+			headers: {
+				"Content-Type": "application/json",
+			},
+		};
+
+		if (localStorage.token) {
+			setToken(localStorage.token);
+		} else {
+			setToken(null);
+		}
+
+		const body = JSON.stringify({ selectedUser });
+
+		try {
+			const res = await axios.put(
+				`/api/chat/${chat_id}/removeUser`,
+				body,
+				config
+			);
+			dispatch({
+				type: CHAT_USERGONE_SUCCESS,
+				payload: res.data.chat,
+			});
+		} catch (err) {
+			dispatch({
+				type: CHAT_USERGONE_FAILED,
 			});
 		}
 	};
