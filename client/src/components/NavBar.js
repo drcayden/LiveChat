@@ -18,10 +18,9 @@ const NavBar = () => {
 	};
 
 	const pagesAuth = [
-		<Link to="/chats">Find Chat</Link>,
-		<Link to="/chatroom">Join Chat</Link>,
+		<Link to="/chats">Find Chats</Link>,
 		<Link to="/profile">Profile</Link>,
-		<Link to="/appdownload">GET THE APP!</Link>,
+		// <Link to="/appdownload">GET THE APP!</Link>,
 		<a onClick={() => onLogoutClick()}>Logout</a>,
 	];
 

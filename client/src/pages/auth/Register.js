@@ -38,7 +38,7 @@ const Register = () => {
 	}
 
 	return (
-		<Container>
+		<div className="page">
 			<Grid container className={styles.gridContainer} direction="column">
 				<Grid item className={styles.gridItem} xs={12} sm={10} lg={8}>
 					<Paper elevation={3}>
@@ -83,7 +83,7 @@ const Register = () => {
 					</Paper>
 				</Grid>
 			</Grid>
-		</Container>
+		</div>
 	);
 };
 

@@ -3,9 +3,9 @@ import Container from "@mui/material/Container";
 
 const Home = () => {
 	return (
-		<Container>
+		<div className="page">
 			<h1>Home</h1>
-		</Container>
+		</div>
 	);
 };
 

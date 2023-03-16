@@ -3,3 +3,8 @@ body {
     margin: 0;
     padding: 0;
 }
+
+.page {
+    min-width: 100%;
+    padding-top: 72px;
+}

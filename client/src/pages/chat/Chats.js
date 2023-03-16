@@ -110,13 +110,22 @@ const Chats = () => {
 				{/* Top information section - background yellow*/}
 				<Grid item xs={12} className={styles.welcomeSection}>
 					<Typography variant="h4">{welcomeMessage}</Typography>
-					<IconButton
-						aria-label="create"
-						className={styles.createChat}
-						onClick={() => handleCCOpen()}
-					>
-						<FontAwesomeIcon icon="fa-solid fa-plus" />
-					</IconButton>
+					<div>
+						<IconButton
+							aria-label="join"
+							className={styles.joinChat}
+							onClick={() => handleCCOpen()}
+						>
+							<FontAwesomeIcon icon="fa-solid fa-arrow-right-to-bracket" />
+						</IconButton>
+						<IconButton
+							aria-label="create"
+							className={styles.createChat}
+							onClick={() => handleCCOpen()}
+						>
+							<FontAwesomeIcon icon="fa-solid fa-plus" />
+						</IconButton>
+					</div>
 				</Grid>
 				{/* Private Chats */}
 				<Grid item xs={12} className={styles.privateSection}>
