@@ -1,18 +1,32 @@
-import React from 'react'
+import React, { useEffect, useState } from "react";
 
 // Import container and component
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import { useDispatch } from "react-redux";
+import { getChatFromId } from "../../actions/chatActions";
+import { selectChat } from "../../reducers/chatReducer";
 
 const ChatRoom = () => {
-    return (
-        <Container>
-            <Grid container>
-                <Grid item xs={12} sm={6} md={7} lg={8} xl={9} style={{ backgroundColor: 'red', height: '92vh' }}>Left</Grid>
-                <Grid item xs={12} sm={6} md={5} lg={4} xl={3} style={{ backgroundColor: 'green', height: '92vh' }}>Right</Grid>
-            </Grid>
-        </Container>
-    )
-}
+	const dispatch = useDispatch();
+	const selectChat = useSelector(selectChat);
 
-export default ChatRoom
+	const [chatId, setChatId] = useState("");
+	useEffect(() => {
+		setChatId(window.location.pathname.split("/")[2]);
+	}, [chatId]);
+
+	useEffect(() => {
+		dispatch(getChatFromId(chatId));
+	}, [chatId]);
+
+	return (
+		<div className="page">
+			<Grid container>
+				<Grid item>{chatId}</Grid>
+			</Grid>
+		</div>
+	);
+};
+
+export default ChatRoom;

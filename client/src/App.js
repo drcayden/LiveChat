@@ -34,19 +34,17 @@ function App() {
 					<Route exact path="/chats" element={<PrivateRoute />}>
 						<Route path="/chats" element={<Chats />} />
 					</Route>
-					<Route exact path="/chatroom" element={<PrivateRoute />}>
-						<Route path="/chatroom" element={<Chatroom />} />
+					<Route exact path="/chatroom/:id" element={<PrivateRoute />}>
+						<Route path="/chatroom/:id" element={<Chatroom />} />
 					</Route>
 					<Route exact path="/profile" element={<PrivateRoute />}>
 						<Route path="/profile" element={<Profile />} />
 					</Route>
-					<Route exact path="/appdownload" element={<PrivateRoute />}>
+					{/* <Route exact path="/appdownload" element={<PrivateRoute />}>
 						<Route path="/appdownload" element={<AppDownload />} />
-					</Route>
-
+					</Route> */}
 					<Route path="/support" element={<Support />} />
 					<Route path="/forgotpassword" element={<ForgotPassword />} />
-
 					<Route path="*" element={<PageNotFound />} />
 				</Routes>
 			</Router>

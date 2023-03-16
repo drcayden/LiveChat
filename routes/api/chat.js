@@ -203,7 +203,7 @@ router.get("/public", auth, async (req, res) => {
 	}
 });
 
-// ROUTE: GET /api/chat/search/:chatName
+// @route: GET /api/chat/search/:chatName
 // Private access
 // Search for a chat
 
@@ -220,6 +220,26 @@ router.get("/search/:chatName", auth, async (req, res) => {
 		}
 
 		return res.status(200).json({ chats });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});
+
+// @route: GET /api/chat/:chatId
+// Private access
+// Get chat for a given _id
+
+router.get("/:chatId", auth, async (req, res) => {
+	const currentUser = req.user.id;
+	const chatId = req.params.chatId;
+
+	try {
+		let chat = await Chat.findById(chatId);
+		if (chat.publicity === false && !chat.users.includes(currentUser)) {
+			return res.status(401).json({ errors: [{ msg: "User not in chat" }] });
+		}
+		return res.status(200).json({ chat });
 	} catch (err) {
 		console.error(err);
 		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });

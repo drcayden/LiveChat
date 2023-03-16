@@ -10,6 +10,8 @@ import {
 	CHAT_USERADD_FAILED,
 	CHAT_USERGONE_SUCCESS,
 	CHAT_USERGONE_FAILED,
+	CHAT_GETCFID_FAILED,
+	CHAT_GETCFID_SUCCESS,
 } from "./types";
 import { setToken } from "../util/setToken";
 
@@ -142,3 +144,24 @@ export const removeUserFromChat =
 			});
 		}
 	};
+
+export const getChatFromId = (chat_id) => async (dispatch) => {
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	try {
+		const res = await axios.get(`/api/chat/${chat_id}`);
+		dispatch({
+			type: CHAT_GETCFID_SUCCESS,
+			payload: res.data.chat,
+		});
+	} catch (err) {
+		dispatch({
+			type: CHAT_GETCFID_FAILED,
+		});
+		console.error(err);
+	}
+};

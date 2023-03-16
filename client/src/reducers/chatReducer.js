@@ -5,6 +5,7 @@ const initialState = {
 	privateChats: [],
 	publicChats: [],
 	loading: true,
+	selectedChat: {},
 };
 
 export const chatReducer = createSlice({
@@ -44,6 +45,13 @@ export const chatReducer = createSlice({
 		CHAT_USERGONE_FAILED: (state, action) => {
 			state.loading = false;
 		},
+		CHAT_GETCFID_SUCCESS: (state, action) => {
+			state.loading = false;
+			state.selectedChat = action.payload;
+		},
+		CHAT_GETCFID_FAILED: (state, action) => {
+			state.loading = false;
+		},
 	},
 });
 
@@ -52,4 +60,5 @@ export const { CHAT_SUCCESS, CHAT_FAILED } = chatReducer.actions;
 export const selectLoading = (state) => state.chat.loading;
 export const selectPrivateChats = (state) => state.chat.privateChats;
 export const selectPublicChats = (state) => state.chat.publicChats;
+export const selectChat = (state) => state.chat.selectedChat;
 export default chatReducer.reducer;
