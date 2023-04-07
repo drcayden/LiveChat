@@ -1,3 +1,7 @@
+.navBar {
+	height: 64px;
+}
+
 .navLinks {
 	display: flex;
 }

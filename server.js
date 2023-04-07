@@ -34,7 +34,7 @@ app.use(express.json({ extended: false }));
 app.use("/api/users", require("./routes/api/users"));
 app.use("/api/auth", require("./routes/api/auth"));
 app.use("/api/chat", require("./routes/api/chat"));
-// app.use('/api/post', require('./routes/api/post'));
+app.use("/api/message", require("./routes/api/message"));
 
 // Set the port of the api server
 const PORT = process.env.PORT || 5000;

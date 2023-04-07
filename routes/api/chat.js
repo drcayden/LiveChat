@@ -236,6 +236,9 @@ router.get("/:chatId", auth, async (req, res) => {
 
 	try {
 		let chat = await Chat.findById(chatId);
+		if (!chat) {
+			return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
+		}
 		if (chat.publicity === false && !chat.users.includes(currentUser)) {
 			return res.status(401).json({ errors: [{ msg: "User not in chat" }] });
 		}

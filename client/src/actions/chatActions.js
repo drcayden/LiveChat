@@ -12,6 +12,10 @@ import {
 	CHAT_USERGONE_FAILED,
 	CHAT_GETCFID_FAILED,
 	CHAT_GETCFID_SUCCESS,
+	CHAT_GETMSGID_FAILED,
+	CHAT_GETMSGID_SUCCESS,
+	CHAT_SNDMSGID_FAILED,
+	CHAT_SNDMSGID_SUCCESS,
 } from "./types";
 import { setToken } from "../util/setToken";
 
@@ -161,6 +165,58 @@ export const getChatFromId = (chat_id) => async (dispatch) => {
 	} catch (err) {
 		dispatch({
 			type: CHAT_GETCFID_FAILED,
+		});
+		console.error(err);
+	}
+};
+
+export const getMessagesFromId = (chat_id) => async (dispatch) => {
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	try {
+		const res = await axios.get(`/api/message/${chat_id}`);
+
+		dispatch({
+			type: CHAT_GETMSGID_SUCCESS,
+			payload: res.data.messages,
+		});
+	} catch (err) {
+		dispatch({
+			type: CHAT_GETMSGID_FAILED,
+		});
+		console.error(err);
+	}
+};
+
+export const sendMessageFromId = (content, parent_chat) => async (dispatch) => {
+	const config = {
+		headers: {
+			"Content-Type": "application/json",
+		},
+	};
+
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	const body = JSON.stringify({ content, parent_chat });
+
+	try {
+		const res = await axios.post(`/api/message`, body, config);
+
+		dispatch({
+			type: CHAT_SNDMSGID_SUCCESS,
+			payload: res.data.message,
+		});
+	} catch (err) {
+		dispatch({
+			type: CHAT_SNDMSGID_FAILED,
 		});
 		console.error(err);
 	}
