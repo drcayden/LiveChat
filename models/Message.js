@@ -12,6 +12,10 @@ const MessageSchema = new Schema({
 		ref: "user",
 		required: true,
 	},
+	sender_name: {
+		type: String,
+		required: true,
+	},
 	content: {
 		type: String,
 		required: true,

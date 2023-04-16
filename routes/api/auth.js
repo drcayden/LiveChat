@@ -31,7 +31,6 @@ router.post(
 		check("password", "Password required").exists(),
 	],
 	async (req, res) => {
-		console.log("req.body", req.body);
 		// Save the errors and return them if any
 		const errors = validationResult(req);
 
@@ -61,6 +60,7 @@ router.post(
 			const payload = {
 				user: {
 					id: user.id,
+					full_name: user.full_name,
 				},
 			};
 

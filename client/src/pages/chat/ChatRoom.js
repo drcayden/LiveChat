@@ -17,11 +17,13 @@ const ChatRoom = () => {
 	const [chatId, setChatId] = useState("");
 	useEffect(() => {
 		setChatId(window.location.pathname.split("/")[2]);
-	}, [chatId]);
+	}, []);
 
 	useEffect(() => {
-		dispatch(getChatFromId(chatId));
-		dispatch(getMessagesFromId(chatId));
+		if (chatId) {
+			dispatch(getChatFromId(chatId));
+			dispatch(getMessagesFromId(chatId));
+		}
 	}, [chatId]);
 
 	return (

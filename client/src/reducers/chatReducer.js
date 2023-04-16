@@ -50,7 +50,7 @@ export const chatReducer = createSlice({
 		},
 		CHAT_SNDMSGID_SUCCESS: (state, action) => {
 			state.loading = false;
-			state.messages += action.payload;
+			state.messages.push(action.payload);
 		},
 		CHAT_SNDMSGID_FAILED: (state, action) => {
 			state.loading = false;

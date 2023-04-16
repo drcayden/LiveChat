@@ -16,7 +16,7 @@ router.post(
 	"/",
 	auth,
 	[
-		check("content", "Message content does not exis").exists(),
+		check("content", "Message content does not exist.").exists(),
 		check("parent_chat", "Parent chat is not provided.").exists(),
 	],
 	async (req, res) => {
@@ -26,6 +26,7 @@ router.post(
 		}
 
 		const sender = req.user.id;
+		const sender_name = req.user.full_name;
 
 		const { content, parent_chat } = req.body;
 
@@ -35,9 +36,9 @@ router.post(
 			if (!chat) {
 				return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
 			}
-
 			const message = new Message({
 				sender,
+				sender_name,
 				content,
 				parent_chat,
 			});
@@ -65,7 +66,8 @@ router.get("/:chatId", auth, async (req, res) => {
 		}
 
 		const messages = await Message.find({ parent_chat: req.params.chatId });
-		res.status(200).json({ messages: messages });
+
+		res.status(200).json(messages);
 	} catch (err) {
 		console.error(err);
 		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });

@@ -39,25 +39,46 @@
     padding: 6px;
     overflow-y: scroll;
     display: block;
+}
 
+.outgoingMessage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.incomingMessage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.time {
+    font-size: small;
+    color: rgb(47, 47, 47);
+    margin: 0;
+    padding: 0;
+    margin-top: 10px;
 }
 
 .outgoingMessageBox, .incomingMessageBox {
     margin-top: 5px;
     width: 85%;
     border-radius: 10px;
-    padding: 3px;
+    padding: 5px;
     font-size: medium;
 }
 
 .incomingMessageBox {
     background-color: orange;
-    float: left;
+    border-top-left-radius: 0;
 }
 
 .outgoingMessageBox {
     background-color: greenyellow;
-    float: right;
+    border-top-right-radius: 0;
 
 }
 

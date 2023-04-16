@@ -182,7 +182,7 @@ export const getMessagesFromId = (chat_id) => async (dispatch) => {
 
 		dispatch({
 			type: CHAT_GETMSGID_SUCCESS,
-			payload: res.data.messages,
+			payload: res.data,
 		});
 	} catch (err) {
 		dispatch({

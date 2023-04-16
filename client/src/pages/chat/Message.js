@@ -6,14 +6,14 @@ const Message = ({ content, sender, time, self }) => {
 		<>
 			{self ? (
 				<div className={styles.outgoingMessage}>
-					{time}
+					{time ? <p className={styles.time}>{time}</p> : null}
 					<div className={styles.outgoingMessageBox}>
 						{sender}: {content}
 					</div>
 				</div>
 			) : (
 				<div className={styles.incomingMessage}>
-					{time}
+					{time ? <p className={styles.time}>{time}</p> : null}
 					<div className={styles.incomingMessageBox}>
 						{sender}: {content}
 					</div>

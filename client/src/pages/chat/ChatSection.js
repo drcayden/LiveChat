@@ -6,17 +6,22 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "./styles/chatroom.module.css";
 import Message from "./Message";
 import { selectMessages } from "../../reducers/chatReducer";
+import { selectUser } from "../../reducers/authReducer";
 import { useDispatch, useSelector } from "react-redux";
 import { sendMessageFromId } from "../../actions/chatActions";
+
+import moment from "moment";
 
 const ChatSection = ({ chat, chatId }) => {
 	const dispatch = useDispatch();
 	const messages = useSelector(selectMessages);
+	const currentUser = useSelector(selectUser);
+	let relativeTime;
+	let changed;
+	let messageUser;
 
 	const [chatMessage, setChatMessage] = useState("");
 	const sendMessage = () => {
-		console.log(chatMessage);
-		console.log(chatId);
 		dispatch(sendMessageFromId(chatMessage, chatId));
 	};
 
@@ -24,12 +29,22 @@ const ChatSection = ({ chat, chatId }) => {
 		<Grid container item xs={12} className={styles.chatSection}>
 			<Grid item xs={12} className={styles.messages}>
 				{messages?.map((message) => {
+					changed = false;
+					if (relativeTime !== moment(message.date).calendar()) {
+						relativeTime = moment(message.date).calendar();
+						changed = true;
+					}
+
+					if (messageUser !== message.sender) {
+						messageUser = message.sender;
+						changed = true;
+					}
 					return (
 						<Message
-							sender={message.sender}
+							sender={message.sender_name}
 							content={message.content}
-							time={message.date}
-							self={true}
+							time={changed ? relativeTime : null}
+							self={message.sender === currentUser._id}
 							key={message._id}
 						/>
 					);
