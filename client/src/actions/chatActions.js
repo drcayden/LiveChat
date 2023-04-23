@@ -14,8 +14,8 @@ import {
 	CHAT_GETCFID_SUCCESS,
 	CHAT_GETMSGID_FAILED,
 	CHAT_GETMSGID_SUCCESS,
-	CHAT_SNDMSGID_FAILED,
-	CHAT_SNDMSGID_SUCCESS,
+	CHAT_SNDMSG_FAILED,
+	CHAT_SNDMSG_SUCCESS,
 } from "./types";
 import { setToken } from "../util/setToken";
 
@@ -215,12 +215,12 @@ export const sendMessageFromId = (content, parent_chat) => async (dispatch) => {
 		const res = await axios.post(`/api/message`, body, config);
 
 		dispatch({
-			type: CHAT_SNDMSGID_SUCCESS,
+			type: CHAT_SNDMSG_SUCCESS,
 			payload: res.data.message,
 		});
 	} catch (err) {
 		dispatch({
-			type: CHAT_SNDMSGID_FAILED,
+			type: CHAT_SNDMSG_FAILED,
 		});
 		console.error(err);
 	}

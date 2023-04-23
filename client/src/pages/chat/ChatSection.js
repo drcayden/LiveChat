@@ -12,7 +12,7 @@ import { sendMessageFromId } from "../../actions/chatActions";
 
 import moment from "moment";
 
-const ChatSection = ({ chat, chatId }) => {
+const ChatSection = ({ chat, chatId, sendSocketMessage }) => {
 	const dispatch = useDispatch();
 	const messages = useSelector(selectMessages);
 	const currentUser = useSelector(selectUser);
@@ -23,6 +23,7 @@ const ChatSection = ({ chat, chatId }) => {
 	const [chatMessage, setChatMessage] = useState("");
 	const sendMessage = () => {
 		dispatch(sendMessageFromId(chatMessage, chatId));
+		sendSocketMessage(chatMessage);
 	};
 
 	return (

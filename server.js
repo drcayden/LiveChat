@@ -40,6 +40,34 @@ app.use("/api/message", require("./routes/api/message"));
 const PORT = process.env.PORT || 5000;
 
 // Start listening for requests
-app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+const server = app.listen(PORT, () =>
+	console.log(`Server started on port ${PORT}`)
+);
+
+const io = require("socket.io")(server, {
+	pingTimeout: 60000,
+	cors: { origin: "http://localhost:3000/" },
+});
+
+io.on("connection", (socket) => {
+	socket.on("setup", (userData) => {
+		socket.join(userData._id);
+		socket.emit(`${userData._id} connected.`);
+	});
+	socket.on("joinChat", (chatRoomId) => {
+		socket.join(chatRoomId);
+	});
+	socket.on("newMessage", (messageReceived) => {
+		const chat = messageReceived.chatRoomId;
+		if (!chat.users) {
+			return console.log("Chat.users does not exist");
+		}
+
+		chat.users.forEach((user) => {
+			if (user._id === messageReceived.sender) return;
+			socket.in(user._id).emit("Message Received", messageReceived);
+		});
+	});
+});
 
 console.log("Server started");
