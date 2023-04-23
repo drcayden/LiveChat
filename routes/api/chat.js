@@ -11,8 +11,8 @@ router.post(
 	"/",
 	auth,
 	[
-		check("chat_name", "You must provide the value chat name").notEmpty(),
-		check("publicity", "You must provide the value publicity").isBoolean(),
+		check("chat_name", "Chat Name invalid or not found").notEmpty(),
+		check("publicity", "Publicity invalid not found").isBoolean(),
 	],
 	async (req, res) => {
 		const errors = validationResult(req);
@@ -28,16 +28,18 @@ router.post(
 			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
 		}
 
-		const { chat_name, chat_description, publicity } = req.body;
+		const { chat_name, chat_description, publicity, livestream_url } = req.body;
 
 		try {
 			let chat = new Chat({
-				chat_name,
 				chat_admin,
+				chat_name,
 				chat_description,
-				publicity,
 				users,
+				livestream_url,
+				publicity,
 			});
+
 			result = await chat.save();
 
 			return res.status(200).json({ chat });

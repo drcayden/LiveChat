@@ -73,7 +73,11 @@ export const createNewChat =
 			setToken(null);
 		}
 
-		const body = JSON.stringify({ chat_name, chat_description, publicity });
+		const body = JSON.stringify({
+			chat_name,
+			chat_description,
+			publicity,
+		});
 
 		try {
 			const res = await axios.post("/api/chat", body, config);

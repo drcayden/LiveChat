@@ -160,9 +160,11 @@ const Chats = () => {
 							onChange={(e) => setChatDescription(e.target.value)}
 						/>
 						<FormControlLabel
-							control={<Checkbox defaultChecked />}
-							label="Private"
-							onChange={(e) => setChatPublicity(e.target.checked)}
+							control={<Checkbox />}
+							label="Public"
+							onChange={(e) => {
+								setChatPublicity(e.target.checked);
+							}}
 						/>
 					</FormGroup>
 				</DialogContent>
