@@ -11,8 +11,8 @@ router.post(
 	"/",
 	auth,
 	[
-		check("chat_name", "You must provide the value chat name").notEmpty(),
-		check("publicity", "You must provide the value publicity").isBoolean(),
+		check("chat_name", "Chat Name invalid or not found").notEmpty(),
+		check("publicity", "Publicity invalid not found").isBoolean(),
 	],
 	async (req, res) => {
 		const errors = validationResult(req);
@@ -28,16 +28,18 @@ router.post(
 			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
 		}
 
-		const { chat_name, chat_description, publicity } = req.body;
+		const { chat_name, chat_description, publicity, livestream_url } = req.body;
 
 		try {
 			let chat = new Chat({
-				chat_name,
 				chat_admin,
+				chat_name,
 				chat_description,
-				publicity,
 				users,
+				livestream_url,
+				publicity,
 			});
+
 			result = await chat.save();
 
 			return res.status(200).json({ chat });
@@ -236,6 +238,9 @@ router.get("/:chatId", auth, async (req, res) => {
 
 	try {
 		let chat = await Chat.findById(chatId);
+		if (!chat) {
+			return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
+		}
 		if (chat.publicity === false && !chat.users.includes(currentUser)) {
 			return res.status(401).json({ errors: [{ msg: "User not in chat" }] });
 		}
