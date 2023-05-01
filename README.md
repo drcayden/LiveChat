@@ -12,4 +12,4 @@ PHASE THREE BACKEND: add messaging functionally:
 PHASE FOUR FRONTEND: add ui for phase three:
 Phase FIVE: Bug and security check, inclucing hacking my own server:
 LAUNCH
->>>>>>> Stashed changes
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> Stashed changes
