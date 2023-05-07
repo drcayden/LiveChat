@@ -10,7 +10,7 @@ import { selectUser } from "../../reducers/authReducer";
 import styles from "./styles/chatroom.module.css";
 import VideoSection from "./VideoSection";
 import ChatSection from "./ChatSection";
-import io from "socket.io-client";
+import { io } from "socket.io-client";
 import { CHAT_SNDMSG_SUCCESS } from "../../actions/types";
 
 const ENDPOINT = "http://localhost:3000";
@@ -32,6 +32,7 @@ const ChatRoom = () => {
 		socket = io(ENDPOINT);
 		socket.on("Message Received", (messageReceived) => {
 			// if (!chatId || chatId !== messageReceived._id) return;
+			console.log("Message Received", messageReceived);
 			dispatch({
 				type: CHAT_SNDMSG_SUCCESS,
 				payload: messageReceived,
@@ -62,6 +63,8 @@ const ChatRoom = () => {
 
 	const sendSocketMessage = (data) => {
 		socket.emit("newMessage", data);
+		console.log("New");
+		socket.emit("newTyping");
 	};
 
 	return (

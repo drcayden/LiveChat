@@ -1,3 +1,6 @@
+// import { Chatroom } from "./realtime/Chatroom.js";
+// import { User } from "./realtime/User.js";
+
 console.log("Server starting");
 
 const express = require("express");
@@ -44,30 +47,13 @@ const server = app.listen(PORT, () =>
 	console.log(`Server started on port ${PORT}`)
 );
 
-const io = require("socket.io")(server, {
-	pingTimeout: 60000,
-	cors: { origin: "http://localhost:3000/" },
-});
+// Key: roomKey, Value: Socket room
+// const rooms = {};
 
-io.on("connection", (socket) => {
-	socket.on("setup", (userData) => {
-		socket.join(userData._id);
-		socket.emit(`${userData._id} connected.`);
-	});
-	socket.on("joinChat", (chatRoomId) => {
-		socket.join(chatRoomId);
-	});
-	socket.on("newMessage", (messageReceived) => {
-		const chat = messageReceived.chatRoomId;
-		if (!chat.users) {
-			return console.log("Chat.users does not exist");
-		}
-
-		chat.users.forEach((user) => {
-			if (user._id === messageReceived.sender) return;
-			socket.in(user._id).emit("Message Received", messageReceived);
-		});
-	});
-});
+// rooms[id] = new Chatroom(parameters);
 
 console.log("Server started");
+
+// Instructions:
+// 1. Copy over client code
+// 2. Try to get connection to work.
