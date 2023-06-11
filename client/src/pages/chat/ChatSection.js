@@ -24,6 +24,7 @@ const ChatSection = ({ chat, chatId, sendSocketMessage }) => {
 	const sendMessage = () => {
 		dispatch(sendMessageFromId(chatMessage, chatId));
 		sendSocketMessage(chatMessage);
+		console.log("chatMessage within ChatSection Component:", chatMessage);
 	};
 
 	return (

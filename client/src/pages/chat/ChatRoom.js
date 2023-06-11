@@ -6,7 +6,7 @@ import Grid from "@mui/material/Grid";
 import { useDispatch, useSelector } from "react-redux";
 import { getChatFromId, getMessagesFromId } from "../../actions/chatActions";
 import { selectChat, selectMessages } from "../../reducers/chatReducer";
-import { selectUser } from "../../reducers/authReducer";
+import { selectToken, selectUser } from "../../reducers/authReducer";
 import styles from "./styles/chatroom.module.css";
 import VideoSection from "./VideoSection";
 import ChatSection from "./ChatSection";
@@ -16,56 +16,74 @@ import { CHAT_SNDMSG_SUCCESS } from "../../actions/types";
 const ENDPOINT = "http://localhost:3000";
 
 const ChatRoom = () => {
+	const token = useSelector(selectToken);
+
 	let socket;
 	let selectedChatCompare;
+
+	socket = io(ENDPOINT, { query: { token } });
 
 	const dispatch = useDispatch();
 	const selectedChat = useSelector(selectChat);
 	const selectedUser = useSelector(selectUser);
 
+	const [connected, setConnected] = useState(false);
 	const [chatId, setChatId] = useState("");
+
 	useEffect(() => {
 		setChatId(window.location.pathname.split("/")[2]);
 	}, []);
 
-	useEffect(() => {
-		socket = io(ENDPOINT);
-		socket.on("Message Received", (messageReceived) => {
-			// if (!chatId || chatId !== messageReceived._id) return;
-			console.log("Message Received", messageReceived);
-			dispatch({
-				type: CHAT_SNDMSG_SUCCESS,
-				payload: messageReceived,
-			});
-			console.log(messageReceived);
-		});
-		socket.on("joinChat", (chatRoomId) => {
-			console.log(chatRoomId);
-			console.log("JOINCHAT OK");
-		});
-		socket.on("setup", (userData) => {
-			console.log(userData.chatRoomId, "joined");
-		});
+	socket.on("message", ({ user, msg }) => {
+		console.log(user, msg);
 	});
 
+	socket.on("notification", (data) => {
+		console.log(data);
+	});
+
+	const joinRoom = () => {
+		socket.emit(
+			"joinRoom",
+			{
+				id: selectedUser._id,
+				name: selectedUser.full_name,
+				room: selectedChat._id,
+			},
+			(callRes) => {
+				if (callRes === "success") {
+					setConnected(true);
+					console.log("Connected to room ", selectedChat._id);
+				} else {
+					alert(callRes);
+				}
+			}
+		);
+	};
+
+	const sendMessage = (message) => {
+		socket.emit("sendMessage", { room: selectedChat._id, message });
+		console.log("Sent message ", message);
+	};
+
 	useEffect(() => {
-		if (selectedUser) {
-			socket.emit("setup", selectedUser);
-			console.log("Current User: ", selectedUser.full_name, "joined");
+		if (
+			selectedUser &&
+			selectedChat &&
+			selectedUser !== {} &&
+			selectedChat._id &&
+			!connected
+		) {
+			joinRoom();
 		}
+	}, [selectedChat, selectedUser]);
+
+	useEffect(() => {
 		if (chatId) {
 			dispatch(getChatFromId(chatId));
 			dispatch(getMessagesFromId(chatId));
-
-			socket.emit("joinChat", selectedChat._id);
 		}
-	}, [selectedUser, chatId]);
-
-	const sendSocketMessage = (data) => {
-		socket.emit("newMessage", data);
-		console.log("New");
-		socket.emit("newTyping");
-	};
+	}, [chatId]);
 
 	return (
 		<Grid container className={styles.chatRoom}>
@@ -90,7 +108,7 @@ const ChatRoom = () => {
 				<ChatSection
 					chat={selectedChat}
 					chatId={chatId}
-					sendSocketMessage={sendSocketMessage}
+					sendSocketMessage={sendMessage}
 				/>
 			</Grid>
 		</Grid>
