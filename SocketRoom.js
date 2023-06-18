@@ -51,12 +51,3 @@ module.exports = class SocketRoom {
 	}
 };
 
-// user1: {
-// 	id: abc123,
-// 	socketId: abc42141,
-// }
-
-// user2: {
-// 	id: abc123,
-// 	socketId: asdfgaergh,
-// }
