@@ -1,5 +1,3 @@
-// import { Chatroom } from "./realtime/Chatroom.js";
-// import { User } from "./realtime/User.js";
 
 console.log("Server starting");
 
@@ -71,48 +69,7 @@ const io = require("socket.io")(server, {
 
 app.use(cors());
 
-// const users = [];
 
-// const addUser = (id, name, room) => {
-// 	if (!id || !name || !room) {
-// 		// console.log("Creating error");
-// 		return { error: "One or more values are required" };
-// 	}
-
-// 	const user = { id, name, room };
-// 	users.push(user);
-// 	// console.log(user);
-
-// 	return { user };
-// };
-
-// const getUser = (id) => {
-// 	// console.log("GetUser parameter: ", id);
-// 	// console.log("List of users: ", users);
-// 	// console.log(
-// 	// 	"Get User function: ",
-// 	// 	users.find((user) => user.id === id)
-// 	// );
-// 	return users.find((user) => user.id === id);
-// };
-
-// const getUsers = (room) => {
-// 	const room_users = users.filter((user) => user.room === room);
-// 	return room_users;
-// };
-
-// const deleteUser = (id) => {
-// 	users = users.filter((user) => user.id !== id);
-// 	return;
-// };
-
-// Instructions:
-// // 1. Create a class for a socket server
-// // A socket server class will have multiple methods
-// // 1. Create a chatroom
-// // 2. Join a chatroom
-// // 3. Leave a chatroom
-// 4. Send a message to a chatroom
 
 const SocketManager = require("./SocketManager.js");
 
@@ -143,15 +100,7 @@ io.use((socket, next) => {
 		manager.addUserToRoom({ id, socketId: socket.id, name: full_name, room });
 		console.log(manager.getRoom(room));
 
-		// TODO
-		// If an error occurs, send back an error message
-		// if (error) {
-		// 	console.log("Error: ", error);
-		// 	return callback(error);
-		// }
-		// Connect the user to the room
-
-		// socket.join(user.room);
+		
 
 		const users = manager.getUsersFromRoom(room);
 		// Emit notification to all users in list
@@ -161,10 +110,7 @@ io.use((socket, next) => {
 			});
 		});
 
-		// // Emit a notification to everyone in the room notifying of new join
-		// socket.in(room).emit("notification", { msg: `${full_name} joined` });
-		// // Emit a new set of users to everyone
-		// io.in(room).emit("users", getUsers(room));
+		
 
 		callback("success");
 	});
@@ -180,24 +126,9 @@ io.use((socket, next) => {
 			});
 		});
 
-		// const user = getUser(socket.decoded.user.id);
-		// // console.log(
-		// // 	"sendMessage event triggered by: ",
-		// // 	socket.decoded.user.full_name,
-		// // 	"users ",
-		// // 	getUsers(user.room)
-		// // );
-		// // console.log("socket.decoded.user.id", socket.decoded.user.id);
-		// // console.log(`${socket.decoded.user.full_name} sent ${message}`);
-		// socket
-		// 	.in(user.room)
-		// 	.emit("message", { user: socket.decoded.user.full_name, msg: message });
+
 	});
 });
 
-// Key: roomKey, Value: Socket room
-// const rooms = {};
-
-// rooms[id] = new Chatroom(parameters);
 
 console.log("Server started");
