@@ -47,7 +47,6 @@ const ChatRoom = () => {
 				date,
 			},
 		});
-		console.log(_id, parent_chat, sender, user, msg, date);
 	});
 
 	socket.on("notification", (data) => {
