@@ -1,10 +1,6 @@
 const express = require("express");
 const { check, validationResult } = require("express-validator");
 const router = express.Router();
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
-const config = require("config");
-const User = require("../../models/User");
 const auth = require("../../middleware/auth");
 const Chat = require("../../models/Chat");
 const Message = require("../../models/Message");

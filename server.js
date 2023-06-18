@@ -1,7 +1,11 @@
+
 console.log("Server starting");
 
 const express = require("express");
 const connectDB = require("./config/db");
+const cors = require("cors");
+const jwt = require("jsonwebtoken");
+const config = require("config");
 
 // Start the app instance
 const app = express();
@@ -11,20 +15,32 @@ connectDB();
 
 // Set a response for '/'
 app.get("/", (req, res) =>
-	res
-		.status(200)
-		.send(
-			'<!doctype html><html><head><meta charset="utf-8" /></head><body>API Server Running <p><a href="/towebsite">Go to Website</a></p></body></html>'
-		)
+	res.status(200).send(
+		'<!DOCTYPE html>\
+			<html>\
+				<head>\
+					<meta charset="utf-8" />\
+				</head>\
+				<body>\
+					API Server Running\
+					<p>\
+						<a href="/towebsite">Go to Website</a>\
+					</p>\
+				</body>\
+			</html>'
+	)
 );
 // Set a response for '/tofrontpage'
 app.get("/towebsite", (req, res) =>
-	res
-		.setHeader("Location", "http://127.0.0.1:3000/")
-		.status(301)
-		.send(
-			'<!doctype html><head><meta charset="utf-8" /></head><html><body>Wait...</body></html>'
-		)
+	res.setHeader("Location", "http://127.0.0.1:3000/").status(301).send(
+		'<!doctype html>\
+			<html>\
+				<head>\
+					<meta charset="utf-8" />\
+				</head>\
+				<body>Please Wait...</body>\
+			</html>'
+	)
 );
 
 // Add a new middleware to the web server
@@ -40,6 +56,79 @@ app.use("/api/message", require("./routes/api/message"));
 const PORT = process.env.PORT || 5000;
 
 // Start listening for requests
-app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+const server = app.listen(PORT, () =>
+	console.log(`Server started on port ${PORT}`)
+);
+
+const io = require("socket.io")(server, {
+	cors: {
+		origin: "*",
+		methods: ["GET", "POST"],
+	},
+});
+
+app.use(cors());
+
+
+
+const SocketManager = require("./SocketManager.js");
+
+const manager = new SocketManager();
+
+io.use((socket, next) => {
+	if (socket.handshake.query && socket.handshake.query.token) {
+		jwt.verify(
+			socket.handshake.query.token,
+			config.get("jwtSecret"),
+			function (err, decoded) {
+				if (err) return next(new Error("Token is invalid or not found"));
+				socket.decoded = decoded;
+				next();
+			}
+		);
+	} else {
+		next(new Error("Token is invalid or not found"));
+	}
+}).on("connection", (socket) => {
+	socket.on("joinRoom", ({ room }, callback) => {
+		// Socket.decoded.user contains id and full_name
+		const { id, full_name } = socket.decoded.user;
+		console.log(id, full_name, room);
+		// Socket id
+		console.log("Socket id: ", socket.id);
+
+		manager.addUserToRoom({ id, socketId: socket.id, name: full_name, room });
+		console.log(manager.getRoom(room));
+
+		
+
+		const users = manager.getUsersFromRoom(room);
+		// Emit notification to all users in list
+		users.forEach((user) => {
+			socket.to(user.socketId).emit("notification", {
+				msg: `${full_name} joined room: ${room}`,
+			});
+		});
+
+		
+
+		callback("success");
+	});
+	socket.on("sendMessage", ({ room, message }) => {
+		console.log("sendMessage event triggered");
+
+		const users = manager.getUsersFromRoom(room);
+
+		users.forEach((user) => {
+			socket.to(user.socketId).emit("message", {
+				user: socket.decoded.user.full_name,
+				msg: message,
+			});
+		});
+
+
+	});
+});
+
 
 console.log("Server started");
