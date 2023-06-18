@@ -1,4 +1,3 @@
-
 console.log("Server starting");
 
 const express = require("express");
@@ -69,8 +68,6 @@ const io = require("socket.io")(server, {
 
 app.use(cors());
 
-
-
 const SocketManager = require("./SocketManager.js");
 
 const manager = new SocketManager();
@@ -100,8 +97,6 @@ io.use((socket, next) => {
 		manager.addUserToRoom({ id, socketId: socket.id, name: full_name, room });
 		console.log(manager.getRoom(room));
 
-		
-
 		const users = manager.getUsersFromRoom(room);
 		// Emit notification to all users in list
 		users.forEach((user) => {
@@ -110,25 +105,33 @@ io.use((socket, next) => {
 			});
 		});
 
-		
-
 		callback("success");
 	});
-	socket.on("sendMessage", ({ room, message }) => {
+	socket.on("sendMessage", ({ id, room, message, date }) => {
 		console.log("sendMessage event triggered");
 
 		const users = manager.getUsersFromRoom(room);
 
 		users.forEach((user) => {
 			socket.to(user.socketId).emit("message", {
+				_id: id,
+				parent_chat: room,
+				sender: socket.decoded.user.id,
 				user: socket.decoded.user.full_name,
 				msg: message,
+				date,
 			});
 		});
 
-
+		console.log({
+			_id: id,
+			parent_chat: room,
+			sender: socket.decoded.user.id,
+			user: socket.decoded.user.full_name,
+			msg: message,
+			date,
+		});
 	});
 });
-
 
 console.log("Server started");
