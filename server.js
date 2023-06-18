@@ -1,5 +1,3 @@
-// import { Chatroom } from "./realtime/Chatroom.js";
-// import { User } from "./realtime/User.js";
 
 console.log("Server starting");
 
