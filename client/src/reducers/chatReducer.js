@@ -48,11 +48,11 @@ export const chatReducer = createSlice({
 		PUBLIC_CHAT_FAILED: (state, action) => {
 			state.loading = false;
 		},
-		CHAT_SNDMSG_SUCCESS: (state, action) => {
+		CHAT_SNDMSGID_SUCCESS: (state, action) => {
 			state.loading = false;
 			state.messages.push(action.payload);
 		},
-		CHAT_SNDMSG_FAILED: (state, action) => {
+		CHAT_SNDMSGID_FAILED: (state, action) => {
 			state.loading = false;
 		},
 		// CHAT_USERADD_SUCESSS: (state, action) => {

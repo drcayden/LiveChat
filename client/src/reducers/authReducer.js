@@ -76,6 +76,5 @@ export const {
 export const selectAuth = (state) => state.auth.isAuthed;
 export const selectLoading = (state) => state.auth.loading;
 export const selectUser = (state) => state.auth.user;
-export const selectToken = (state) => state.auth.token;
 
 export default authReducer.reducer;
