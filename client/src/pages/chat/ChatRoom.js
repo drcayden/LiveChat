@@ -53,18 +53,18 @@ const ChatRoom = () => {
 		console.log(data);
 	});
 
-	const joinRoom = () => {
+	const joinRoom = (URLID) => {
 		socket.emit(
 			"joinRoom",
 			{
 				id: selectedUser._id,
 				name: selectedUser.full_name,
-				room: selectedChat._id,
+				room: URLID,
 			},
 			(callRes) => {
 				if (callRes === "success") {
 					setConnected(true);
-					console.log("Connected to room ", selectedChat._id);
+					console.log("Connected to room ", URLID);
 				} else {
 					alert(callRes);
 				}
@@ -76,7 +76,7 @@ const ChatRoom = () => {
 		// socket.emit("sendMessage", { room: selectedChat._id, message });
 		const msgObj = {
 			id: "socket-".concat(nanoid(10)),
-			room: selectedChat._id,
+			room: chatId,
 			message,
 			date: new Date(),
 		};
@@ -93,9 +93,9 @@ const ChatRoom = () => {
 			selectedChat._id &&
 			!connected
 		) {
-			joinRoom();
+			joinRoom(window.location.pathname.split("/")[2]);
 		}
-	}, [selectedChat, selectedUser]);
+	}, [selectedChat, selectedUser, chatId]);
 
 	useEffect(() => {
 		if (chatId) {

@@ -24,6 +24,16 @@ module.exports = class SocketManager {
 		};
 	}
 
+	getAllRoomInfo() {
+		console.log("Get rooms info triggered: ", new Date().toLocaleString());
+		let roomNum = 0;
+		for (let room in this.rooms) {
+			console.log(`===========Room ${roomNum++}============`);
+			console.log("Room: ", room);
+			console.log("Users: ", this.rooms[room].users);
+		}
+	}
+
 	getRoom(room_id) {
 		return this.rooms[room_id];
 	}
@@ -39,7 +49,7 @@ module.exports = class SocketManager {
 	}
 
 	getUsersFromRoom(room_id) {
-		if (!this.rooms[room_id]) return;
+		if (!this.rooms[room_id]) return [];
 		return this.rooms[room_id].getUsers();
 	}
 
