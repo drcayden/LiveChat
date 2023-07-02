@@ -19,6 +19,8 @@ const MessageSchema = new Schema({
 	content: {
 		type: String,
 		required: true,
+		maxlength: 500,
+		trim: true,
 	},
 	date: {
 		type: Date,

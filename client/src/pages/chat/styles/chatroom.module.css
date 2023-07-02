@@ -22,7 +22,8 @@
 }
 
 .chatSection {
-    height: 100%
+    height: 100%;
+    
 }
 
 .video {
@@ -35,7 +36,8 @@
 
 .messages {
     width: 100%;
-    height: 90%;
+    height: 88%;
+    margin-bottom: 2%;
     padding: 6px;
     overflow-y: scroll;
     display: block;
@@ -69,6 +71,7 @@
     border-radius: 10px;
     padding: 5px;
     font-size: medium;
+    word-break: break-all;
 }
 
 .incomingMessageBox {
@@ -87,7 +90,7 @@
     height: 10%;
     display: flex;
     flex-direction: row;
-    padding: 0px;
+    padding-left: 8px;
 }
 
 .sendButton {
