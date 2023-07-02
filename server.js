@@ -1,4 +1,3 @@
-
 console.log("Server starting");
 
 const express = require("express");
@@ -69,8 +68,6 @@ const io = require("socket.io")(server, {
 
 app.use(cors());
 
-
-
 const SocketManager = require("./SocketManager.js");
 
 const manager = new SocketManager();
@@ -93,14 +90,12 @@ io.use((socket, next) => {
 	socket.on("joinRoom", ({ room }, callback) => {
 		// Socket.decoded.user contains id and full_name
 		const { id, full_name } = socket.decoded.user;
-		console.log(id, full_name, room);
+		// console.log(id, full_name, room);
 		// Socket id
-		console.log("Socket id: ", socket.id);
+		// console.log("Socket id: ", socket.id);
 
 		manager.addUserToRoom({ id, socketId: socket.id, name: full_name, room });
-		console.log(manager.getRoom(room));
-
-		
+		// console.log(manager.getRoom(room));
 
 		const users = manager.getUsersFromRoom(room);
 		// Emit notification to all users in list
@@ -110,25 +105,38 @@ io.use((socket, next) => {
 			});
 		});
 
-		
+		manager.getAllRoomInfo();
 
 		callback("success");
 	});
-	socket.on("sendMessage", ({ room, message }) => {
-		console.log("sendMessage event triggered");
+	socket.on("sendMessage", ({ id, room, message, date }) => {
+		// console.log("sendMessage event triggered");
 
 		const users = manager.getUsersFromRoom(room);
+		console.log(users.length);
 
+		// if (users?.length > 1) {
 		users.forEach((user) => {
 			socket.to(user.socketId).emit("message", {
+				_id: id,
+				parent_chat: room,
+				sender: socket.decoded.user.id,
 				user: socket.decoded.user.full_name,
 				msg: message,
+				date,
 			});
 		});
+		// }
 
-
+		// console.log({
+		// 	_id: id,
+		// 	parent_chat: room,
+		// 	sender: socket.decoded.user.id,
+		// 	user: socket.decoded.user.full_name,
+		// 	msg: message,
+		// 	date,
+		// });
 	});
 });
-
 
 console.log("Server started");

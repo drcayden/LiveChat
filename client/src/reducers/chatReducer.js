@@ -50,9 +50,21 @@ export const chatReducer = createSlice({
 		},
 		CHAT_SNDMSG_SUCCESS: (state, action) => {
 			state.loading = false;
-			state.messages.push(action.payload);
+			// state.messages.push(action.payload);
 		},
 		CHAT_SNDMSG_FAILED: (state, action) => {
+			state.loading = false;
+		},
+		CHAT_RCVMSG_SUCCESS: (state, action) => {
+			state.loading = false;
+			// if (
+			// 	(action.payload.sender !== action.payload) !==
+			// 	state.messages[state.messages.length - 1]
+			// ) {
+			state.messages.push(action.payload);
+			// }
+		},
+		CHAT_RCVMSG_FAILED: (state, action) => {
 			state.loading = false;
 		},
 		// CHAT_USERADD_SUCESSS: (state, action) => {

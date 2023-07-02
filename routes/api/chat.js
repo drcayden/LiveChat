@@ -3,6 +3,7 @@ const { check, validationResult } = require("express-validator");
 const router = express.Router();
 const auth = require("../../middleware/auth");
 const Chat = require("../../models/Chat");
+const User = require("../../models/User");
 
 // route: POST api/chat
 // Private access
@@ -23,6 +24,7 @@ router.post(
 
 		const chat_admin = req.user.id;
 		const users = [chat_admin];
+		const user_names = await User.findById(chat_admin).select("full_name");
 
 		if (!chat_admin) {
 			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
@@ -36,6 +38,7 @@ router.post(
 				chat_name,
 				chat_description,
 				users,
+				user_names,
 				livestream_url,
 				publicity,
 			});
@@ -70,8 +73,13 @@ router.put(
 
 		// Get the users we are trying to add to the chat
 		const { users } = req.body;
+		let user_names = [];
+
+		for (const user in users)
+			user_names.push(await User.findById(user).select("full_name"));
 
 		try {
+			console.log(chatId);
 			// Get the chat
 			let chat = await Chat.findById(chatId);
 			if (!chat) {

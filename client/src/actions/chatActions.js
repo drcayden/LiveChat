@@ -106,6 +106,8 @@ export const addUserToChat = (chat_id, users) => async (dispatch) => {
 	}
 
 	const body = JSON.stringify({ users });
+	console.log(body);
+	console.log(chat_id);
 
 	try {
 		const res = await axios.put(`/api/chat/${chat_id}/addUser`, body, config);

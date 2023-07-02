@@ -11,7 +11,8 @@ import styles from "./styles/chatroom.module.css";
 import VideoSection from "./VideoSection";
 import ChatSection from "./ChatSection";
 import { io } from "socket.io-client";
-import { CHAT_SNDMSG_SUCCESS } from "../../actions/types";
+import { CHAT_RCVMSG_SUCCESS, CHAT_SNDMSG_SUCCESS } from "../../actions/types";
+import { nanoid } from "nanoid";
 
 const ENDPOINT = "http://localhost:3000";
 
@@ -34,26 +35,36 @@ const ChatRoom = () => {
 		setChatId(window.location.pathname.split("/")[2]);
 	}, []);
 
-	socket.on("message", ({ user, msg }) => {
-		console.log(user, msg);
+	socket.on("message", ({ _id, parent_chat, sender, user, msg, date }) => {
+		dispatch({
+			type: CHAT_RCVMSG_SUCCESS,
+			payload: {
+				_id,
+				parent_chat,
+				sender,
+				sender_name: user,
+				content: msg,
+				date,
+			},
+		});
 	});
 
 	socket.on("notification", (data) => {
 		console.log(data);
 	});
 
-	const joinRoom = () => {
+	const joinRoom = (URLID) => {
 		socket.emit(
 			"joinRoom",
 			{
 				id: selectedUser._id,
 				name: selectedUser.full_name,
-				room: selectedChat._id,
+				room: URLID,
 			},
 			(callRes) => {
 				if (callRes === "success") {
 					setConnected(true);
-					console.log("Connected to room ", selectedChat._id);
+					console.log("Connected to room ", URLID);
 				} else {
 					alert(callRes);
 				}
@@ -62,8 +73,16 @@ const ChatRoom = () => {
 	};
 
 	const sendMessage = (message) => {
-		socket.emit("sendMessage", { room: selectedChat._id, message });
-		console.log("Sent message ", message);
+		// socket.emit("sendMessage", { room: selectedChat._id, message });
+		const msgObj = {
+			id: "socket-".concat(nanoid(10)),
+			room: chatId,
+			message,
+			date: new Date(),
+		};
+
+		socket.emit("sendMessage", msgObj);
+		console.log(msgObj);
 	};
 
 	useEffect(() => {
@@ -74,9 +93,9 @@ const ChatRoom = () => {
 			selectedChat._id &&
 			!connected
 		) {
-			joinRoom();
+			joinRoom(window.location.pathname.split("/")[2]);
 		}
-	}, [selectedChat, selectedUser]);
+	}, [selectedChat, selectedUser, chatId]);
 
 	useEffect(() => {
 		if (chatId) {
