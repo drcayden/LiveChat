@@ -90,12 +90,8 @@ io.use((socket, next) => {
 	socket.on("joinRoom", ({ room }, callback) => {
 		// Socket.decoded.user contains id and full_name
 		const { id, full_name } = socket.decoded.user;
-		// console.log(id, full_name, room);
-		// Socket id
-		// console.log("Socket id: ", socket.id);
 
 		manager.addUserToRoom({ id, socketId: socket.id, name: full_name, room });
-		// console.log(manager.getRoom(room));
 
 		const users = manager.getUsersFromRoom(room);
 		// Emit notification to all users in list
@@ -110,10 +106,7 @@ io.use((socket, next) => {
 		callback("success");
 	});
 	socket.on("sendMessage", ({ id, room, message, date }) => {
-		// console.log("sendMessage event triggered");
-
 		const users = manager.getUsersFromRoom(room);
-		console.log(users.length);
 
 		// if (users?.length > 1) {
 		users.forEach((user) => {

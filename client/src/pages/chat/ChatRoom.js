@@ -49,9 +49,9 @@ const ChatRoom = () => {
 		});
 	});
 
-	socket.on("notification", (data) => {
-		console.log(data);
-	});
+	// socket.on("notification", (data) => {
+	// 	console.log(data);
+	// });
 
 	const joinRoom = (URLID) => {
 		socket.emit(
@@ -64,7 +64,6 @@ const ChatRoom = () => {
 			(callRes) => {
 				if (callRes === "success") {
 					setConnected(true);
-					console.log("Connected to room ", URLID);
 				} else {
 					alert(callRes);
 				}
@@ -82,7 +81,6 @@ const ChatRoom = () => {
 		};
 
 		socket.emit("sendMessage", msgObj);
-		console.log(msgObj);
 	};
 
 	useEffect(() => {
