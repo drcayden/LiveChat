@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Typography, Toolbar, Box, AppBar } from "@mui/material";
+import { Typography, Toolbar, Box, AppBar, rgbToHex } from "@mui/material";
 import { Link } from "react-router-dom";
 
 import styles from "./styles/navbar.module.css";
@@ -34,7 +34,13 @@ const NavBar = () => {
 	return (
 		<Box sx={{ flexGrow: 1 }}>
 			{/* Position: Static, Position: Sticky, Position: Fixed */}
-			<AppBar position="fixed" className={styles.navBar}>
+			<AppBar
+				position="fixed"
+				className={styles.navBar}
+				style={{
+					background: "rgb(50, 100, 50)",
+				}}
+			>
 				<Toolbar>
 					<Link to="/">
 						<Typography variant="h4">LiveChat</Typography>

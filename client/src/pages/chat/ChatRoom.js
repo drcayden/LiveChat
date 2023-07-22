@@ -31,6 +31,12 @@ const ChatRoom = () => {
 	const [connected, setConnected] = useState(false);
 	const [chatId, setChatId] = useState("");
 
+	// 1. Check the list of chats in the currently logged in user (Redux store)
+	// Use selector to get the list of chats
+	// 2. If the chat is not in the list (Component level logic),
+	// Use the current chatID
+	// then we want to add the chat to the list (API call in actions)
+
 	useEffect(() => {
 		setChatId(window.location.pathname.split("/")[2]);
 	}, []);

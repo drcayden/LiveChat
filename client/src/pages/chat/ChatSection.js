@@ -9,7 +9,7 @@ import { selectMessages } from "../../reducers/chatReducer";
 import { selectUser } from "../../reducers/authReducer";
 import { useDispatch, useSelector } from "react-redux";
 import { sendMessageFromId } from "../../actions/chatActions";
-import { ChatDrawer } from "./ChatDrawer";
+import ChatDrawer from "./ChatDrawer";
 
 import moment from "moment";
 

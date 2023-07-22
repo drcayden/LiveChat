@@ -1,43 +1,53 @@
-import React from "react";
-import { Drawer, IconButton, Divider, DrawerHeader } from "@mui/material";
+import React, { useEffect } from "react";
+import {
+	Drawer,
+	IconButton,
+	Divider,
+	Button,
+	Paper,
+	TextField,
+} from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import styles from "./styles/chatroom.module.css";
+import { useSelector, useDispatch } from "react-redux";
+import { selectIsSidebarOpen } from "../../reducers/interfaceReducer";
+import { toggleSidebar } from "../../actions/interfaceActions";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const ChatDrawer = () => {
-	const handleDrawerOpen = () => {
-		setOpen(true);
-	};
-
-	const handleDrawerClose = () => {
-		setOpen(false);
-	};
-	const [open, setOpen] = React.useState(false);
+	const dispatch = useDispatch();
+	const open = useSelector(selectIsSidebarOpen);
 	return (
 		<Drawer
-			sx={{
-				width: drawerWidth,
-				flexShrink: 0,
-				"& .MuiDrawer-paper": {
-					width: drawerWidth,
-				},
-			}}
 			variant="persistent"
 			anchor="right"
-			open={open}
+			open={open || false}
+			PaperProps={{
+				sx: {
+					height: "100%",
+					top: 64,
+					width: 260,
+				},
+			}}
 		>
-			<DrawerHeader>
-				<IconButton onClick={handleDrawerClose}>
-					{theme.direction === "rtl" ? (
-						<ChevronLeftIcon />
-					) : (
-						<ChevronRightIcon />
-					)}
+			<div>
+				<IconButton onClick={() => dispatch(toggleSidebar())}>
+					<ChevronRightIcon />
 				</IconButton>
-			</DrawerHeader>
-			<Divider />
+				<Button>Add User</Button>
+				<Divider />
+				<TextField />
+				<IconButton>
+					<FontAwesomeIcon icon="fa-solid fa-user-plus" />
+				</IconButton>
+				<div className={styles.userList}></div>
+			</div>
 		</Drawer>
 	);
 };
+
+export default ChatDrawer;
 
 // export default function PersistentDrawerRight() {
 //   const theme = useTheme();
@@ -100,5 +110,3 @@ const ChatDrawer = () => {
 //     </Box>
 //   );
 // }
-
-export default ChatDrawer;

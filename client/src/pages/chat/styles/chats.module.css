@@ -15,7 +15,7 @@
 .privateSection {
 	min-height: 40%;
 	padding: 16px;
-	background-color: #ececec;
+	background-color: rgb(53, 52, 52);
 }
 
 .publicSection {

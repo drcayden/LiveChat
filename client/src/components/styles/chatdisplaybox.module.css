@@ -9,6 +9,8 @@
 	flex-direction: column;
 	min-width: 60%;
 	max-width: 60%;
+		background-color: rgb(45, 46, 48);
+		color: white
 }
 
 .cardContent {
