@@ -14,6 +14,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { selectIsSidebarOpen } from "../../reducers/interfaceReducer";
 import { toggleSidebar } from "../../actions/interfaceActions";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import UserList from "./UserList";
 
 const ChatDrawer = () => {
 	const dispatch = useDispatch();
@@ -41,7 +42,7 @@ const ChatDrawer = () => {
 				<IconButton>
 					<FontAwesomeIcon icon="fa-solid fa-user-plus" />
 				</IconButton>
-				<div className={styles.userList}></div>
+				<UserList/>
 			</div>
 		</Drawer>
 	);

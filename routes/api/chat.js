@@ -22,28 +22,34 @@ router.post(
 			return res.status(400).json({ errors: errors.array() });
 		}
 
-		const chat_admin = req.user.id;
-		const users = [chat_admin];
-		const user_names = await User.findById(chat_admin).select("full_name");
+		const chat_admin_id = req.user.id;
+		const users = [chat_admin_id];
+
+		const chat_admin = await User.findById(chat_admin_id);
 
 		if (!chat_admin) {
-			return res.status(400).json({ errors: [{ msg: "Bad request" }] });
+			return res.status(404).json({ errors: [{ msg: "Chat admin not found. This should not happen." }] });
 		}
 
+		
 		const { chat_name, chat_description, publicity, livestream_url } = req.body;
 
 		try {
+
 			let chat = new Chat({
 				chat_admin,
 				chat_name,
 				chat_description,
 				users,
-				user_names,
 				livestream_url,
 				publicity,
 			});
 
 			result = await chat.save();
+		
+			// Update chat admin user to have current chat in chats array
+			chat_admin.chats.push(result._id);
+			await chat_admin.save();
 
 			return res.status(200).json({ chat });
 		} catch (err) {
@@ -51,9 +57,9 @@ router.post(
 			return res
 				.status(500)
 				.json({ errors: [{ msg: "Internal Server Error" }] });
-		}
+			}
 	}
-);
+	);
 
 // Add a user to a chat
 // route: PUT api/chat/:chatID/addUser
