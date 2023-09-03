@@ -1,6 +1,8 @@
 import { Typography, List, ListItem, IconButton, ListItemText } from '@mui/material'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import React from 'react'
+import { useSelector } from 'react-redux';
+import { selectChat } from '../../reducers/chatReducer';
 
 // const UserList = () => {
 //   return (
@@ -13,10 +15,11 @@ import React from 'react'
 //   )
 // }
 
-const UserList = (UserList) => {
+const UserList = () => {
+		const selectedChat = useSelector(selectChat);
     return (
       <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-        {[1, 2, 3, 4, 5, 6].map((value) => (
+        {selectedChat.users?.map((value) => (
           <ListItem
             key={value}
             secondaryAction={
@@ -25,13 +28,14 @@ const UserList = (UserList) => {
               </IconButton>
             }
           >
+						{console.log(value)}
             <ListItemText >
                 { value % 2 === 0 
                     ? <FontAwesomeIcon icon="fa-solid fa-circle" style={{color: "#57e389",}} />
                     : <FontAwesomeIcon icon="fa-solid fa-circle" style={{color: "#5e5c64",}} />
                 }
             </ListItemText>
-            <ListItemText primary={`Line item ${value}`} />
+            <ListItemText primary={`${value.user_name}`} />
           </ListItem>
         ))}
       </List>

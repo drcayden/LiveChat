@@ -13,8 +13,8 @@ const UserList = ({ users, publicity }) => {
 			{users.map((user) => {
 				return (
 					<div className={styles.userIcon} key={user}>
-						{user.split(" ")[0][0]}
-						{user.split(" ")[1] ? user.split(" ")[1][0] : "."}
+						{user.user_name.split(" ")[0][0]}
+						{user.user_name.split(" ")[1] ? user.user_name.split(" ")[1][0] : "."}
 					</div>
 				);
 			})}

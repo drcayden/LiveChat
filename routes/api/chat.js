@@ -23,9 +23,9 @@ router.post(
 		}
 
 		const chat_admin_id = req.user.id;
-		const users = [chat_admin_id];
-
 		const chat_admin = await User.findById(chat_admin_id);
+		const users = [{id: chat_admin_id, user_name: chat_admin.full_name}];
+
 
 		if (!chat_admin) {
 			return res.status(404).json({ errors: [{ msg: "Chat admin not found. This should not happen." }] });
@@ -67,46 +67,42 @@ router.post(
 router.put(
 	"/:chatId/addUser",
 	auth,
-	[check("users", "Users must be an array").isArray()],
+	[check("new_user", "User must be provided").notEmpty()],
 	async (req, res) => {
 		const errors = validationResult(req);
 		if (!errors.isEmpty()) {
 			return res.status(400).json({ errors: errors.array() });
 		}
 
-		// Get the chatid from the url
 		const chatId = req.params.chatId;
-
-		// Get the users we are trying to add to the chat
-		const { users } = req.body;
-		let user_names = [];
-
-		for (const user in users)
-			user_names.push(await User.findById(user).select("full_name"));
+		
+		const { new_user } = req.body;
+		let user = await User.findById(new_user);
 
 		try {
-			console.log(chatId);
-			// Get the chat
 			let chat = await Chat.findById(chatId);
 			if (!chat) {
 				return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
 			}
 
-			// Check if the user is the admin of the chat
-			if (chat.chat_admin.toString() !== req.user.id) {
-				return res.status(401).json({ errors: [{ msg: "Unauthorized" }] });
-			}
-
-			users.forEach((user) => {
-				if (chat.users.includes(user)) {
-					return res.status(400).json({
-						errors: [{ msg: "One or more users are already in chat" }],
-					});
+			let hasUser = false;
+			chat.users.forEach((userIndex) => {
+				if (userIndex.id.toString() === new_user) {
+					hasUser = true;
 				}
 			});
 
+			if (hasUser) {
+				return res.status(400).json({
+					errors: [{ msg: "One or more users are already in chat" }],
+				})
+			}
+
+			console.log("===================================>>>>>>>>>>>>>>>>>",
+			{ id: new_user, user_name: user}
+		)
 			// Add the users to the chat by extending the array
-			chat.users = [...chat.users, ...users];
+			chat.users = [...chat.users, {id: new_user, user_name: user.full_name}];
 
 			await chat.save();
 
@@ -163,7 +159,7 @@ router.put(
 
 			// Remove the users from the chat
 			chat.users = chat.users.filter(
-				(user) => user.toString() !== selectedUser
+				(user) => user.id.toString() !== selectedUser
 			);
 
 			// If the chat is empty, delete it
@@ -193,7 +189,7 @@ router.get("/", auth, async (req, res) => {
 	const currentUser = req.user.id;
 
 	try {
-		let chats = await Chat.find({ users: currentUser });
+		const chats = await Chat.find({ users: { $elemMatch: { id: currentUser } } });
 		return res.status(200).json({ chats });
 	} catch (err) {
 		console.error(err);
@@ -209,8 +205,7 @@ router.get("/public", auth, async (req, res) => {
 	const currentUser = req.user.id;
 
 	try {
-		let chats = await Chat.find({ publicity: true });
-		chats = chats.filter((chat) => !chat.users.includes(currentUser));
+		let chats = await Chat.find({publicity: true, users: {$not: {$elemMatch: {id: currentUser}}}});		
 
 		return res.status(200).json({ chats });
 	} catch (err) {
@@ -251,13 +246,11 @@ router.get("/:chatId", auth, async (req, res) => {
 	const chatId = req.params.chatId;
 
 	try {
-		let chat = await Chat.findById(chatId);
+		let chat = await Chat.findOne({ _id: chatId	})
 		if (!chat) {
 			return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
 		}
-		if (chat.publicity === false && !chat.users.includes(currentUser)) {
-			return res.status(401).json({ errors: [{ msg: "User not in chat" }] });
-		}
+		
 		return res.status(200).json({ chat });
 	} catch (err) {
 		console.error(err);

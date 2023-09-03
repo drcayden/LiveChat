@@ -46,7 +46,7 @@ const VideoSection = ({ chat }) => {
 						</IconButton>
 					</div>
 				</Grid> */}
-				<VideoSource />
+				{/* <VideoSource /> */}
 			</Grid>
 			<Grid item xs={12} className={styles.videoInfo}>
 				<div className={styles.titles}>
