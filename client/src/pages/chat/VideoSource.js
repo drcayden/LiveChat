@@ -6,8 +6,8 @@ const VideoSource = () => {
 			width="100%"
 			height="100%"
 			src="https://www.youtube-nocookie.com/embed/ytzAzPOL444?controls=0"
-			frameborder="0"
-			allowfullscreen
+			frameBorder="0"
+			allowFullScreen
 		></iframe>
 	);
 };

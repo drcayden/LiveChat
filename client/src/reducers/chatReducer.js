@@ -67,9 +67,10 @@ export const chatReducer = createSlice({
 		CHAT_RCVMSG_FAILED: (state, action) => {
 			state.loading = false;
 		},
-		// CHAT_USERADD_SUCESSS: (state, action) => {
-		// 	state.loading = false;
-		// },
+		CHAT_USERADD_SUCESSS: (state, action) => {
+			state.loading = false;
+			state.selectedChat = action.payload;
+		},
 		// CHAT_USERADD_FAILED: (state, action) => {
 		// 	state.loading = false;
 		// },

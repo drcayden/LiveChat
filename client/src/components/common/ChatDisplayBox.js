@@ -25,7 +25,7 @@ const ChatDisplayBox = ({ displayChats }) => {
 											</h6>
 										) : (
 											<h6 className={styles.chatSubTitle}>
-												{/* No Description Available. <a href="#">Learn Why.</a> */}
+												No Description Available. <a href="#">Learn Why.</a>
 											</h6>
 										)}
 										<UserList
@@ -38,7 +38,6 @@ const ChatDisplayBox = ({ displayChats }) => {
 									className={styles.cardImage}
 									component="img"
 									image={staticImage}
-									// sx={{ width: 151 }}
 								></CardMedia>
 							</Card>
 						</Link>

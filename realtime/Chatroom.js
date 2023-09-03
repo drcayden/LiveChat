@@ -24,7 +24,6 @@ export class Chatroom {
 
 	addUser(user) {
 		if (this.findUserById(user.id)) {
-			console.log("User already added");
 			return;
 		}
 		this.users.push(user);
@@ -32,12 +31,10 @@ export class Chatroom {
 
 	removeUser(user) {
 		if (!this.findUserById(user.id)) {
-			console.log("User not found");
 			return;
 		}
 
 		this.users = this.users.filter((user) => user.id !== id);
-		console.log("User removed");
 		return;
 	}
 }

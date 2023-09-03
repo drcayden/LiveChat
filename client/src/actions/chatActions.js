@@ -92,7 +92,7 @@ export const createNewChat =
 		}
 	};
 
-export const addUserToChat = (chat_id, users) => async (dispatch) => {
+export const addUserToChat = (chat_id, user) => async (dispatch) => {
 	const config = {
 		headers: {
 			"Content-Type": "application/json",
@@ -105,9 +105,7 @@ export const addUserToChat = (chat_id, users) => async (dispatch) => {
 		setToken(null);
 	}
 
-	const body = JSON.stringify({ users });
-	console.log(body);
-	console.log(chat_id);
+	const body = JSON.stringify({ new_user: user });
 
 	try {
 		const res = await axios.put(`/api/chat/${chat_id}/addUser`, body, config);
@@ -172,7 +170,6 @@ export const getChatFromId = (chat_id) => async (dispatch) => {
 		dispatch({
 			type: CHAT_GETCFID_FAILED,
 		});
-		console.error(err);
 	}
 };
 

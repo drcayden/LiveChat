@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import { useDispatch, useSelector } from "react-redux";
-import { getChatFromId, getMessagesFromId } from "../../actions/chatActions";
+import { addUserToChat, getChatFromId, getMessagesFromId } from "../../actions/chatActions";
 import { selectChat, selectMessages } from "../../reducers/chatReducer";
 import { selectToken, selectUser } from "../../reducers/authReducer";
 import styles from "./styles/chatroom.module.css";
@@ -31,9 +31,34 @@ const ChatRoom = () => {
 	const [connected, setConnected] = useState(false);
 	const [chatId, setChatId] = useState("");
 
+	// 1. Check the list of chats in the currently logged in user (Redux store)
+	// Use selector to get the list of chats
+	// 2. If the chat is not in the list (Component level logic),
+	// Use the current chatID
+	// then we want to add the chat to the list (API call in actions)
+
 	useEffect(() => {
 		setChatId(window.location.pathname.split("/")[2]);
 	}, []);
+
+	useEffect(() => {
+		if (selectedChat.users) {
+			let inChat = false;
+			for (let i = 0; i < selectedChat.users.length; i++) {
+				if (selectedChat.users[i].id === selectedUser._id) {
+					inChat = true;
+				}
+			}
+
+			if (!inChat) {
+				console.log("we are not in the chat")
+				// Call a route to add our user to the chat
+				dispatch(addUserToChat(selectedChat._id, selectedUser._id))
+
+				// TODO: Add the chat to our user's list of chats
+			}
+		}
+	}, [selectedChat])
 
 	socket.on("message", ({ _id, parent_chat, sender, user, msg, date }) => {
 		dispatch({
@@ -49,9 +74,9 @@ const ChatRoom = () => {
 		});
 	});
 
-	socket.on("notification", (data) => {
-		console.log(data);
-	});
+	// socket.on("notification", (data) => {
+	// 	console.log(data);
+	// });
 
 	const joinRoom = (URLID) => {
 		socket.emit(
@@ -64,7 +89,6 @@ const ChatRoom = () => {
 			(callRes) => {
 				if (callRes === "success") {
 					setConnected(true);
-					console.log("Connected to room ", URLID);
 				} else {
 					alert(callRes);
 				}
@@ -82,7 +106,6 @@ const ChatRoom = () => {
 		};
 
 		socket.emit("sendMessage", msgObj);
-		console.log(msgObj);
 	};
 
 	useEffect(() => {

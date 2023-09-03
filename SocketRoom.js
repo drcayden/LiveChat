@@ -31,7 +31,6 @@ module.exports = class SocketRoom {
 	// Check to see if this.users already has a user with the same id
 	// if id does update the socketId
 	addUser(user) {
-		console.log("0x16");
 		const userIndex = this.users.findIndex((u) => u.id === user.id);
 		if (userIndex !== -1) {
 			this.users[userIndex].socketId = user.socketId;
@@ -45,9 +44,7 @@ module.exports = class SocketRoom {
 
 	removeUser(user) {
 		this.users = this.users.filter((list) => list !== user);
-		console.log("user removed from room");
 		this.updated_at = new Date();
 		return this.users;
 	}
 };
-

@@ -115,15 +115,23 @@ const Chats = () => {
 							aria-label="join"
 							className={styles.joinChat}
 							onClick={() => handleCCOpen()}
+							style={{ color: "white" }}
 						>
-							<FontAwesomeIcon icon="fa-solid fa-arrow-right-to-bracket" />
+							<FontAwesomeIcon
+								icon="fa-solid fa-arrow-right-to-bracket"
+								style={{ color: "white" }}
+							/>
 						</IconButton>
 						<IconButton
 							aria-label="create"
 							className={styles.createChat}
 							onClick={() => handleCCOpen()}
+							style={{ color: "white" }}
 						>
-							<FontAwesomeIcon icon="fa-solid fa-plus" />
+							<FontAwesomeIcon
+								icon="fa-solid fa-plus"
+								style={{ color: "white" }}
+							/>
 						</IconButton>
 					</div>
 				</Grid>

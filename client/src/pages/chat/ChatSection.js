@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 
 import { Grid, TextField, IconButton } from "@mui/material";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,26 +9,38 @@ import { selectMessages } from "../../reducers/chatReducer";
 import { selectUser } from "../../reducers/authReducer";
 import { useDispatch, useSelector } from "react-redux";
 import { sendMessageFromId } from "../../actions/chatActions";
+import ChatDrawer from "./ChatDrawer";
 
 import moment from "moment";
 
 const ChatSection = ({ chat, chatId, sendSocketMessage }) => {
 	const dispatch = useDispatch();
+
 	const messages = useSelector(selectMessages);
 	const currentUser = useSelector(selectUser);
+
+	const bottomRef = useRef(null);
+
 	let relativeTime;
 	let changed;
 	let messageUser;
 
-	const [chatMessage, setChatMessage] = useState("");
+	useEffect(() => {
+		bottomRef.current.scrollIntoView({ behavior: "smooth" });
+	}, [messages]);
+
+	const [message, setChatMessage] = useState("");
+
 	const sendMessage = () => {
-		dispatch(sendMessageFromId(chatMessage, chatId));
-		sendSocketMessage(chatMessage);
-		console.log("chatMessage within ChatSection Component:", chatMessage);
+		if (message === "") return;
+		dispatch(sendMessageFromId(message.substring(0, 500), chatId));
+		sendSocketMessage(message.substring(0, 500));
+		setChatMessage("");
 	};
 
 	return (
 		<Grid container item xs={12} className={styles.chatSection}>
+			<ChatDrawer />
 			<Grid item xs={12} className={styles.messages}>
 				{messages?.map((message) => {
 					changed = false;
@@ -51,6 +63,8 @@ const ChatSection = ({ chat, chatId, sendSocketMessage }) => {
 						/>
 					);
 				})}
+
+				<div ref={bottomRef}></div>
 			</Grid>
 			<Grid item xs={12} className={styles.inputMessage}>
 				<div className={styles.textFieldSection}>
@@ -58,7 +72,9 @@ const ChatSection = ({ chat, chatId, sendSocketMessage }) => {
 						type="text"
 						label="Send a chat"
 						fullWidth
+						inputProps={{ maxLength: 500 }}
 						onChange={(e) => setChatMessage(e.target.value)}
+						value={message}
 					></TextField>
 				</div>
 				<div className={styles.sendButtonSection}>

@@ -3,9 +3,18 @@ body {
 	width: 100vw;
 
 	overflow-x: hidden;
+	background-color: rgb(32, 33, 36);
 }
 
 #root {
 	height: 100%;
 	width: 100%;
+}
+
+h4 {
+	color: white
+}
+
+h6 {
+	color: white;
 }

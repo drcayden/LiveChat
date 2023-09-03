@@ -28,3 +28,5 @@ export const CHAT_SNDMSG_FAILED = "chat/CHAT_SNDMSG_FAILED";
 // RCV = recive
 export const CHAT_RCVMSG_SUCCESS = "chat/CHAT_RCVMSG_SUCCESS";
 export const CHAT_RCVMSG_FAILED = "chat/CHAT_RCVMSG_FAILED";
+
+export const SIDEBAR_TOGGLE = "interface/SIDEBAR_TOGGLE";

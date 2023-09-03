@@ -8,9 +8,15 @@ const ChatSchema = new Schema({
 	},
 	users: [
 		{
-			type: Schema.Types.ObjectId,
-			ref: "user",
-		},
+			id: {
+				type: String,
+				required: true
+			},
+			user_name: {
+				type: String,
+				required: true,
+			}
+		}
 	],
 	chat_admin: {
 		type: Schema.Types.ObjectId,

@@ -5,16 +5,17 @@
 
 .videoSectionContainer {
     height: 100%;
-    border-right: 1px;
+    /* border-right: 1px;
     border-style: solid;
-    border-color: rgb(30, 30, 30);
+    border-color: rgb(30, 30, 30); */
 }
 
 .chatSectionContainer {
     height: 100%;
-    border-left: 1px;
+    background-color: rgb(198, 193, 193)
+    /* border-left: 1px;
     border-style: solid;
-    border-color: rgb(30, 30, 30);
+    border-color: rgb(30, 30, 30); */
 }
 
 .videoSection {
@@ -22,7 +23,7 @@
 }
 
 .chatSection {
-    height: 100%
+    height: 100%;
 }
 
 .video {
@@ -31,14 +32,25 @@
 
 .videoInfo {
     padding: 6px;
+    display: flex;
+}
+
+.titles {
+    width: 90%;
+}
+    
+.management {
+    width: 10%;
 }
 
 .messages {
     width: 100%;
-    height: 90%;
+    height: 88%;
+    margin-bottom: 2%;
     padding: 6px;
     overflow-y: scroll;
     display: block;
+    background-color: rgb(226, 223, 223)
 }
 
 .outgoingMessage {
@@ -69,17 +81,19 @@
     border-radius: 10px;
     padding: 5px;
     font-size: medium;
+    word-break: break-all;
 }
 
 .incomingMessageBox {
-    background-color: orange;
+    background-color: rgb(185, 185, 185);
     border-top-left-radius: 0;
+    color: black;
 }
 
 .outgoingMessageBox {
-    background-color: greenyellow;
+    background-color: rgb(80, 144, 233);
     border-top-right-radius: 0;
-
+    color: white;
 }
 
 .inputMessage {
@@ -87,7 +101,7 @@
     height: 10%;
     display: flex;
     flex-direction: row;
-    padding: 0px;
+    padding-left: 8px;
 }
 
 .sendButton {
