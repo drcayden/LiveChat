@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "../styles/userList.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { nanoid } from "nanoid";
 
 const UserList = ({ users, publicity }) => {
 	return (
@@ -10,12 +11,16 @@ const UserList = ({ users, publicity }) => {
 					<FontAwesomeIcon icon="fa-solid fa-user-lock" />
 				</div>
 			)}
-			{users.map((user) => {
+			
+			{users.map((user) => {				
 				return (
-					<div className={styles.userIcon} key={user}>
-						{user.user_name.split(" ")[0][0]}
-						{user.user_name.split(" ")[1] ? user.user_name.split(" ")[1][0] : "."}
-					</div>
+					<>Hello</>
+					// <div className={styles.userIcon} 
+					// key={nanoid()}
+					// >
+					// 	{user.user_name.split(" ")[0][0]}
+					// 	{user.user_name.split(" ")[1] ? user.user_name.split(" ")[1][0] : "."}
+					// </div>
 				);
 			})}
 		</div>

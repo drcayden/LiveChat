@@ -64,6 +64,8 @@ const io = require("socket.io")(server, {
 		origin: "*",
 		methods: ["GET", "POST"],
 	},
+	pingInterval: 20000,
+	pingTimeout: 10000
 });
 
 app.use(cors());
@@ -91,6 +93,9 @@ io.use((socket, next) => {
 		// Socket.decoded.user contains id and full_name
 		const { id, full_name } = socket.decoded.user;
 
+		// Add the room property to the socket
+		socket.room = room;
+
 		manager.addUserToRoom({ id, socketId: socket.id, name: full_name, room });
 
 		const users = manager.getUsersFromRoom(room);
@@ -101,10 +106,33 @@ io.use((socket, next) => {
 			});
 		});
 
-		manager.getAllRoomInfo();
+		users.forEach((user) => {
+			socket.to(user.socketId).emit("usersListChanged", {
+				users
+			});
+		});
+
+		// manager.getAllRoomInfo();
 
 		callback("success");
 	});
+	socket.on("disconnect", (reason) => {
+		let users = [];
+		try {
+			users = manager.removeUserFromRoom(socket.id);
+		} catch (err) {
+			console.log(err)
+		}
+
+		users?.forEach((user) => {
+			console.log('User.socketId =======> ', user.socketId)
+			socket.to(user.socketId).emit("usersListChanged", {
+				users
+			});
+		});
+
+		// manager.getAllRoomInfo();
+	})
 	socket.on("sendMessage", ({ id, room, message, date }) => {
 		const users = manager.getUsersFromRoom(room);
 

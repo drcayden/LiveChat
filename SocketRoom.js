@@ -42,8 +42,8 @@ module.exports = class SocketRoom {
 		return this.users;
 	}
 
-	removeUser(user) {
-		this.users = this.users.filter((list) => list !== user);
+	removeUser(socket_id) {
+		this.users = this.users.filter((user) => user.socketId !== socket_id);
 		this.updated_at = new Date();
 		return this.users;
 	}
