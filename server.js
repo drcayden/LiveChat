@@ -112,9 +112,11 @@ io.use((socket, next) => {
 			});
 		});
 
+		console.log("Users in room: ", users);
+
 		// manager.getAllRoomInfo();
 
-		callback("success");
+		callback({status: "success", userList: users});
 	});
 	socket.on("disconnect", (reason) => {
 		let users = [];

@@ -38,6 +38,15 @@ const ChatDrawer = ({activeUsers}) => {
 					<ChevronRightIcon />
 				</IconButton>
 				<Divider />
+				{/* {
+					activeUsers.map((user) => {
+						return (
+							<div>
+								{user.name}
+							</div>
+						);
+					})
+				} */}
 				<UserList activeUsers={activeUsers}/>
 			</div>
 		</Drawer>

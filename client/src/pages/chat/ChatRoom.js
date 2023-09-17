@@ -78,10 +78,16 @@ const ChatRoom = () => {
 
 	// Socket event for connection and disconnection events from the room
 	socket.on("usersListChanged", (users) => {
-		console.log("usersListChanged ======>", users);
-		// console.log(users)
-		if (users) {
-			setActiveUsers(users.users)
+		console.log("usersListChanged", users.users);
+		if (users.users) {
+			// Loop through all of users.users and append to an array
+			// Call setActiveUsers with that array
+			let userIds = [];
+			users.users.forEach((user) => {
+				userIds.push(user.id);
+			});
+			setActiveUsers(userIds);
+			console.log('active users set')
 		}
 	});
 
@@ -94,8 +100,13 @@ const ChatRoom = () => {
 				room: URLID,
 			},
 			(callRes) => {
-				if (callRes === "success") {
+				if (callRes.status === "success") {
 					setConnected(true);
+					let userIds = [];
+					callRes.userList.forEach((user) => {
+						userIds.push(user.id);
+					});
+					setActiveUsers(userIds);
 				} else {
 					alert(callRes);
 				}

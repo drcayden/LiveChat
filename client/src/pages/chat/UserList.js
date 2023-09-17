@@ -34,7 +34,7 @@ const UserList = ({activeUsers}) => {
             >
               {/* {console.log(value)} */}
               <ListItemText >
-                  { value % 2 === 0 
+                  { activeUsers?.includes(value.id) 
                       ? <FontAwesomeIcon icon="fa-solid fa-circle" style={{color: "#57e389",}} />
                       : <FontAwesomeIcon icon="fa-solid fa-circle" style={{color: "#5e5c64",}} />
                   }
