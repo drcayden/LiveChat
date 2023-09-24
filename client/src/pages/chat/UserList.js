@@ -4,23 +4,33 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { IconButton, List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-
-
-
 import { nanoid } from 'nanoid';
 import { useSelector } from 'react-redux';
+import AdminMenu from '../../components/common/AdminMenu';
 import { selectChat } from '../../reducers/chatReducer';
-import BasicMenu from '../../components/common/AdminMenu';
+import { selectUser } from '../../reducers/authReducer';
+
+
 const UserList = ({activeUsers}) => {
 		const selectedChat = useSelector(selectChat);
+		const selectedUser = useSelector(selectUser);
 
+    const [isAdmin, setIsAdmin] = React.useState(false);
 
-    
+    React.useEffect(() => {
+      if (selectedChat && selectedUser) {
+        if (selectedChat.chat_admin === selectedUser._id) {
+					setIsAdmin(true);
+					return;
+				}
+        setIsAdmin(false);
+      }
+		}, [selectedChat, selectedUser]);
+
     const [anchorEl, setAnchorEl] = React.useState(null);
     const open = Boolean(anchorEl);
     const handleClick = (event) => {
       setAnchorEl(event.currentTarget);
-      console.log(event.currentTarget);
     };
     const handleClose = () => {
       setAnchorEl(null);
@@ -33,11 +43,13 @@ const UserList = ({activeUsers}) => {
             <>
             <ListItem
               key={nanoid()}
+
               secondaryAction={
-                <BasicMenu></BasicMenu>
-              }
+                isAdmin
+                  ? <AdminMenu userId={value.id} />
+                  : null
+            }
             >
-              {/* {console.log(value)} */}
               <ListItemText >
                   { activeUsers?.includes(value.id) 
                       ? <FontAwesomeIcon icon="fa-solid fa-circle" style={{color: "#57e389",}} />
