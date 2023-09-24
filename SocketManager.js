@@ -57,21 +57,11 @@ module.exports = class SocketManager {
 		return this.rooms[room_id].getUsers();
 	}
 
-	// Remove a user from a room
 	removeUserFromRoom(socketId) {
 		if (!this.roomMapping[socketId]) {
-			console.log("No room for user using socket.ID");
 			return
 		}
 		const room_id = this.roomMapping[socketId];
 		return this.rooms[room_id].removeUser(socketId);
 	}
-
-	// findUserById(user_id) {
-	// 	console.log(user_id)
-	// 	return this.roomMapping[user_id];
-	// }
-
-	// TODO
-	// Job to remove all unused rooms so that they don't take up memory
 };

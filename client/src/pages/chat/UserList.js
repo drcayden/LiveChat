@@ -1,35 +1,40 @@
-import { Typography, List, ListItem, IconButton, ListItemText } from '@mui/material'
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import { IconButton, List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import React from 'react'
+
+
+
+import { nanoid } from 'nanoid';
 import { useSelector } from 'react-redux';
 import { selectChat } from '../../reducers/chatReducer';
-import { nanoid } from 'nanoid';
-
-// const UserList = () => {
-//   return (
-//     <div>
-//         <Typography>
-
-//         </Typography>
-//         {/* {JSX} */}
-//     </div>
-//   )
-// }
-
+import BasicMenu from '../../components/common/AdminMenu';
 const UserList = ({activeUsers}) => {
 		const selectedChat = useSelector(selectChat);
-    // console.log(activeUsers)
+
+
+    
+    const [anchorEl, setAnchorEl] = React.useState(null);
+    const open = Boolean(anchorEl);
+    const handleClick = (event) => {
+      setAnchorEl(event.currentTarget);
+      console.log(event.currentTarget);
+    };
+    const handleClose = () => {
+      setAnchorEl(null);
+    };
+
     return (
-      <>
       <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
         {selectedChat.users?.map((value) => {
           return (
+            <>
             <ListItem
               key={nanoid()}
               secondaryAction={
-                <IconButton aria-label="settings">
-                  <FontAwesomeIcon icon="fa-solid fa-wrench" />
-                </IconButton>
+                <BasicMenu></BasicMenu>
               }
             >
               {/* {console.log(value)} */}
@@ -41,24 +46,10 @@ const UserList = ({activeUsers}) => {
               </ListItemText>
               <ListItemText primary={`${value.user_name}`} />
             </ListItem>
+        </>
           );
         })}
       </List>
-      {/* <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-        {activeUsers & activeUsers?.map((value) => (
-          <ListItem
-            key={value}
-            secondaryAction={
-              <IconButton aria-label="settings">
-                <FontAwesomeIcon icon="fa-solid fa-wrench" />
-              </IconButton>
-            }
-          >
-            <ListItemText primary={`${value.name}`} />
-          </ListItem>
-        ))}
-      </List> */}
-      </>
     );
   }
 

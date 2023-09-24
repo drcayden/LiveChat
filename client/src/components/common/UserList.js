@@ -14,13 +14,12 @@ const UserList = ({ users, publicity }) => {
 			
 			{users.map((user) => {				
 				return (
-					<>Hello</>
-					// <div className={styles.userIcon} 
-					// key={nanoid()}
-					// >
-					// 	{user.user_name.split(" ")[0][0]}
-					// 	{user.user_name.split(" ")[1] ? user.user_name.split(" ")[1][0] : "."}
-					// </div>
+					<div className={styles.userIcon} 
+					key={nanoid()}
+					>
+						{user.user_name.split(" ")[0][0]}
+						{user.user_name.split(" ")[1] ? user.user_name.split(" ")[1][0] : "."}
+					</div>
 				);
 			})}
 		</div>

@@ -9,17 +9,6 @@ import { toggleSidebar } from "../../actions/interfaceActions";
 
 const VideoSection = ({ chat }) => {
 	const dispatch = useDispatch();
-	// const [addUserId, setAddUserId] = useState("");
-	// const dispatch = useDispatch();
-	// const addUser = () => {
-	// 	// console.log(chatMessage);
-	// 	console.log(chat);
-	// 	if (chat?.users.includes(addUserId)) {
-	// 		dispatch(removeUserFromChat(chat?._id, addUserId));
-	// 		return;
-	// 	}
-	// 	dispatch(addUserToChat(chat?._id, [addUserId]));
-	// };
 
 	const [isAdmin, setIsAdmin] = useState(true);
 	return (

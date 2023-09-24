@@ -26,10 +26,6 @@ const ChatSchema = new Schema({
 	livestream_url: {
 		type: String,
 	},
-	// latest_message: {
-	// 	type: Schema.Types.ObjectId,
-	// 	ref: "message",
-	// },
 	chat_description: {
 		type: String,
 	},

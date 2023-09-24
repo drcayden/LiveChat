@@ -59,6 +59,7 @@ const server = app.listen(PORT, () =>
 	console.log(`Server started on port ${PORT}`)
 );
 
+// Setup Socket Server
 const io = require("socket.io")(server, {
 	cors: {
 		origin: "*",
@@ -112,10 +113,6 @@ io.use((socket, next) => {
 			});
 		});
 
-		console.log("Users in room: ", users);
-
-		// manager.getAllRoomInfo();
-
 		callback({status: "success", userList: users});
 	});
 	socket.on("disconnect", (reason) => {
@@ -127,18 +124,14 @@ io.use((socket, next) => {
 		}
 
 		users?.forEach((user) => {
-			console.log('User.socketId =======> ', user.socketId)
 			socket.to(user.socketId).emit("usersListChanged", {
 				users
 			});
 		});
-
-		// manager.getAllRoomInfo();
 	})
 	socket.on("sendMessage", ({ id, room, message, date }) => {
 		const users = manager.getUsersFromRoom(room);
 
-		// if (users?.length > 1) {
 		users.forEach((user) => {
 			socket.to(user.socketId).emit("message", {
 				_id: id,
@@ -149,16 +142,6 @@ io.use((socket, next) => {
 				date,
 			});
 		});
-		// }
-
-		// console.log({
-		// 	_id: id,
-		// 	parent_chat: room,
-		// 	sender: socket.decoded.user.id,
-		// 	user: socket.decoded.user.full_name,
-		// 	msg: message,
-		// 	date,
-		// });
 	});
 });
 

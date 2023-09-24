@@ -49,20 +49,13 @@ export const chatReducer = createSlice({
 			state.loading = false;
 		},
 		CHAT_SNDMSG_SUCCESS: (state, action) => {
-			state.loading = false;
-			// state.messages.push(action.payload);
-		},
+			state.loading = false;		},
 		CHAT_SNDMSG_FAILED: (state, action) => {
 			state.loading = false;
 		},
 		CHAT_RCVMSG_SUCCESS: (state, action) => {
 			state.loading = false;
-			// if (
-			// 	(action.payload.sender !== action.payload) !==
-			// 	state.messages[state.messages.length - 1]
-			// ) {
 			state.messages.push(action.payload);
-			// }
 		},
 		CHAT_RCVMSG_FAILED: (state, action) => {
 			state.loading = false;
@@ -70,18 +63,9 @@ export const chatReducer = createSlice({
 		CHAT_USERADD_SUCESSS: (state, action) => {
 			state.loading = false;
 			state.selectedChat = action.payload;
-		},
-		// CHAT_USERADD_FAILED: (state, action) => {
-		// 	state.loading = false;
-		// },
-		// CHAT_USERGONE_SUCESSS: (state, action) => {
-		// 	state.loading = false;
-		// },
-		// CHAT_USERGONE_FAILED: (state, action) => {
-		// 	state.loading = false;
-		// },
-	},
-});
+		}
+	}}
+);
 
 export const { CHAT_SUCCESS, CHAT_FAILED } = chatReducer.actions;
 
