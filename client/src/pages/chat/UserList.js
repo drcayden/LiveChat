@@ -29,9 +29,11 @@ const UserList = ({activeUsers}) => {
 
     const [anchorEl, setAnchorEl] = React.useState(null);
     const open = Boolean(anchorEl);
+
     const handleClick = (event) => {
       setAnchorEl(event.currentTarget);
     };
+
     const handleClose = () => {
       setAnchorEl(null);
     };
@@ -44,8 +46,9 @@ const UserList = ({activeUsers}) => {
             <ListItem
               key={nanoid()}
 
+
               secondaryAction={
-                isAdmin
+                isAdmin && value.id != selectedUser._id 
                   ? <AdminMenu userId={value.id} />
                   : null
             }
