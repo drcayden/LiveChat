@@ -23,11 +23,12 @@ router.post(
 		}
 
 		const chat_admin_id = req.user.id;
-		const chat_admin = await User.findById(chat_admin_id);
-		const users = [{id: chat_admin_id, user_name: chat_admin.full_name}];
+		const chat_admin_user = await User.findById(chat_admin_id);
+		
+		const users = [{id: chat_admin_id, user_name: chat_admin_user.full_name}];
 
 
-		if (!chat_admin) {
+		if (!chat_admin_user) {
 			return res.status(404).json({ errors: [{ msg: "Chat admin not found. This should not happen." }] });
 		}
 
@@ -37,7 +38,7 @@ router.post(
 		try {
 
 			let chat = new Chat({
-				chat_admin,
+				chat_admin: chat_admin_id,
 				chat_name,
 				chat_description,
 				users,
@@ -48,8 +49,8 @@ router.post(
 			result = await chat.save();
 		
 			// Update chat admin user to have current chat in chats array
-			chat_admin.chats.push(result._id);
-			await chat_admin.save();
+			chat_admin_user.chats.push(result._id);
+			await chat_admin_user.save();
 
 			return res.status(200).json({ chat });
 		} catch (err) {
@@ -250,6 +251,32 @@ router.get("/:chatId", auth, async (req, res) => {
 		if (!chat) {
 			return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
 		}
+		
+		return res.status(200).json({ chat });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});
+
+router.patch("/:chatId/promote/:userId", auth, async (req, res) => {
+	const currentUser = req.user.id;
+	const chatId = req.params.chatId;
+	const userId = req.params.userId;
+
+	try {
+		let chat = await Chat.findOne({ _id: chatId	})
+		if (!chat) {
+			return res.status(404).json({ errors: [{ msg: "Chat not found" }]});
+		}
+
+		if (chat.chat_admin !== currentUser) {
+			return res.status(401).json({ errors: [{ msg: "User attempting to promote is not authorized as an admin user" }]});
+		}
+
+		chat.chat_admin = userId;
+
+		await chat.save();
 		
 		return res.status(200).json({ chat });
 	} catch (err) {

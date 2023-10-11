@@ -4,10 +4,15 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useDispatch } from 'react-redux';
+import { promoteUser } from '../../actions/chatActions';
+import { selectChat } from '../../reducers/chatReducer';
 
-export default function AdminMenu({userId}) {
+export default function AdminMenu({user, chatId}) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+
+  const dispatch = useDispatch();
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -17,12 +22,16 @@ export default function AdminMenu({userId}) {
     setAnchorEl(null);
   };
   const onUserBan = () => {
-    console.log(userId)
     handleClose();
   };
   const onPromote = () => {
+    dispatch(promoteUser(chatId, user.id));
+    console.log("promote user")
+    console.log(user.id);
+    console.log(chatId);
     handleClose();
   }
+
 
   return (
     <div>

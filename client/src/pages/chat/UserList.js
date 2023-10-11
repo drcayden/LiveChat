@@ -19,6 +19,7 @@ const UserList = ({activeUsers}) => {
 
     React.useEffect(() => {
       if (selectedChat && selectedUser) {
+        console.log("selectedChat Admin - ", selectedChat.chat_admin, "selectedUser", selectedUser)
         if (selectedChat.chat_admin === selectedUser._id) {
 					setIsAdmin(true);
 					return;
@@ -49,7 +50,7 @@ const UserList = ({activeUsers}) => {
 
               secondaryAction={
                 isAdmin && value.id != selectedUser._id 
-                  ? <AdminMenu userId={value.id} />
+                  ? <AdminMenu user={value} chatId={selectedChat._id} />
                   : null
             }
             >

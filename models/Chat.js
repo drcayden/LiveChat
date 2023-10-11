@@ -19,8 +19,7 @@ const ChatSchema = new Schema({
 		}
 	],
 	chat_admin: {
-		type: Schema.Types.ObjectId,
-		ref: "user",
+		type: String,
 		required: true,
 	},
 	livestream_url: {

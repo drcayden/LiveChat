@@ -63,6 +63,10 @@ export const chatReducer = createSlice({
 		CHAT_USERADD_SUCESSS: (state, action) => {
 			state.loading = false;
 			state.selectedChat = action.payload;
+		},
+		CHAT_PROMOTE_SUCCESS: (state, action) => {
+			state.loading = false;
+			state.selectedChat = action.payload;
 		}
 	}}
 );

@@ -1,0 +1,68 @@
+[{
+  "_id": {
+    "$oid": "6525ec5c640df65edf6b870e"
+  },
+  "parent_chat": {
+    "$oid": "6525eba3640df65edf6b86a4"
+  },
+  "sender": {
+    "$oid": "6525eab4640df65edf6b867c"
+  },
+  "sender_name": "DevOps",
+  "content": "Welcome To LiveChat.",
+  "date": {
+    "$date": "2023-10-11T00:29:16.407Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6525ec6d640df65edf6b871d"
+  },
+  "parent_chat": {
+    "$oid": "6525eba3640df65edf6b86a4"
+  },
+  "sender": {
+    "$oid": "6525ead7640df65edf6b8686"
+  },
+  "sender_name": "System User",
+  "content": "Make sure to read the RuleKook!",
+  "date": {
+    "$date": "2023-10-11T00:29:33.997Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6525ec9d640df65edf6b8741"
+  },
+  "parent_chat": {
+    "$oid": "6525eba3640df65edf6b86a4"
+  },
+  "sender": {
+    "$oid": "6525eaf4640df65edf6b8690"
+  },
+  "sender_name": "Cayden Chung",
+  "content": "Remember: No Memes. This is for serious stuff only.",
+  "date": {
+    "$date": "2023-10-11T00:30:21.950Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6525ecd6640df65edf6b878c"
+  },
+  "parent_chat": {
+    "$oid": "6525eba3640df65edf6b86a4"
+  },
+  "sender": {
+    "$oid": "6525eb17640df65edf6b869a"
+  },
+  "sender_name": "Selttey Chung",
+  "content": "DOGS! DOGS! DOGS!",
+  "date": {
+    "$date": "2023-10-11T00:31:18.621Z"
+  },
+  "__v": 0
+}]

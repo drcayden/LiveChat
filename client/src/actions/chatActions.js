@@ -16,6 +16,7 @@ import {
 	CHAT_GETMSGID_SUCCESS,
 	CHAT_SNDMSG_FAILED,
 	CHAT_SNDMSG_SUCCESS,
+	CHAT_PROMOTE_SUCCESS
 } from "./types";
 import { setToken } from "../util/setToken";
 
@@ -220,6 +221,28 @@ export const sendMessageFromId = (content, parent_chat) => async (dispatch) => {
 	} catch (err) {
 		dispatch({
 			type: CHAT_SNDMSG_FAILED,
+		});
+		console.error(err);
+	}
+};
+
+export const promoteUser = (chatId, userId) => async (dispatch) => {
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	try {
+		const res = await axios.patch(`/api/chat/${chatId}/promote/${userId}`);
+
+		dispatch({
+			type: CHAT_PROMOTE_SUCCESS,
+			payload: res.data.chat,
+		});
+	} catch (err) {
+		dispatch({
+			type: CHAT_FAILED,
 		});
 		console.error(err);
 	}
