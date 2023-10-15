@@ -21,13 +21,6 @@ const UserSchema = new Schema({
 		required: true,
 		unique: true,
 	},
-	chats: [
-		{
-			type: Schema.Types.ObjectId,
-			ref: "chat",
-			required: true,
-		},
-	],
 	date: {
 		type: Date,
 		default: Date.now,

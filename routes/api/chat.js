@@ -25,13 +25,11 @@ router.post(
 		const chat_admin_id = req.user.id;
 		const chat_admin_user = await User.findById(chat_admin_id);
 		
-		const users = [{id: chat_admin_id, user_name: chat_admin_user.full_name}];
-
-
 		if (!chat_admin_user) {
 			return res.status(404).json({ errors: [{ msg: "Chat admin not found. This should not happen." }] });
 		}
-
+		
+		const users = [{id: chat_admin_id, user_name: chat_admin_user.full_name}];
 		
 		const { chat_name, chat_description, publicity, livestream_url } = req.body;
 
@@ -46,11 +44,7 @@ router.post(
 				publicity,
 			});
 
-			result = await chat.save();
-		
-			// Update chat admin user to have current chat in chats array
-			chat_admin_user.chats.push(result._id);
-			await chat_admin_user.save();
+			await chat.save();
 
 			return res.status(200).json({ chat });
 		} catch (err) {
@@ -61,6 +55,7 @@ router.post(
 			}
 	}
 	);
+
 
 // Add a user to a chat
 // route: PUT api/chat/:chatID/addUser
@@ -294,6 +289,7 @@ router.get("/search/:chatName", auth, async (req, res) => {
 	try {
 		let chats = await Chat.find({
 			chat_name: { $regex: chatName, $options: "i" },
+			banned_users: {$not: {$elemMatch: {id: req.user.id}}}
 		});
 
 		if (chats.length === 0) {
@@ -358,3 +354,39 @@ router.patch("/:chatId/promote/:userId", auth, async (req, res) => {
 });
 
 module.exports = router;
+router.get("/:chatId", auth, async (req, res) => {
+	const currentUser = req.user.id;
+	const chatId = req.params.chatId;
+
+	try {
+		// let chat = await Chat.findOne({ _id: chatId	})
+		// find chat where user is not in banned users array
+		let chat = await Chat.findOne({ _id: chatId, banned_users: {$not: {$elemMatch: {id: currentUser}}}})
+		if (!chat) {
+			return res.status(404).json({ errors: [{ msg: "Chat not found or user may be banned. " }] });
+		}
+		
+		return res.status(200).json({ chat });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});
+router.get("/:chatId", auth, async (req, res) => {
+	const currentUser = req.user.id;
+	const chatId = req.params.chatId;
+
+	try {
+		// let chat = await Chat.findOne({ _id: chatId	})
+		// find chat where user is not in banned users array
+		let chat = await Chat.findOne({ _id: chatId, banned_users: {$not: {$elemMatch: {id: currentUser}}}})
+		if (!chat) {
+			return res.status(404).json({ errors: [{ msg: "Chat not found or user may be banned. " }] });
+		}
+		
+		return res.status(200).json({ chat });
+	} catch (err) {
+		console.error(err);
+		return res.status(500).json({ errors: [{ msg: "Internal Server Error" }] });
+	}
+});

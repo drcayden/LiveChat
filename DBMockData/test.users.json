@@ -6,11 +6,6 @@
   "email": "dev@0x0.ops",
   "phone": "0000000000",
   "password": "$2a$10$sjiW90kMuHfNEGNE9MvBv.JtBD2gbsLFvI0PjjB3IY7yX8aJu0F9C",
-  "chats": [
-    {
-      "$oid": "6525eba3640df65edf6b86a4"
-    }
-  ],
   "date": {
     "$date": "2023-10-11T00:22:12.350Z"
   },
@@ -24,11 +19,6 @@
   "email": "system@0x0.ops",
   "phone": "1111111111",
   "password": "$2a$10$nwXxQZjcsm7qRZUcVDK3hezMck6ud1Bqk0G7R..apzYk4ZXoF./fK",
-  "chats": [
-    {
-      "$oid": "6525ebde640df65edf6b86a9"
-    }
-  ],
   "date": {
     "$date": "2023-10-11T00:22:47.703Z"
   },
@@ -42,11 +32,6 @@
   "email": "drcayden720@gmail.com",
   "phone": "7077081846",
   "password": "$2a$10$JYtAbftE80.a7MAjg1a4heFo3RiQoe9fBUk4hZVqWwrZ2J7Cq4rkO",
-  "chats": [
-    {
-      "$oid": "6525ebfe640df65edf6b86ae"
-    }
-  ],
   "date": {
     "$date": "2023-10-11T00:23:16.179Z"
   },
@@ -60,11 +45,6 @@
   "email": "selttey@thedog.com",
   "phone": "2222222222",
   "password": "$2a$10$VyVoIazSX3HVepKyHNJwjuYD6U.mMjDeY3012FxOd566bIUgVtW6K",
-  "chats": [
-    {
-      "$oid": "6525ec19640df65edf6b86b3"
-    }
-  ],
   "date": {
     "$date": "2023-10-11T00:23:51.843Z"
   },
