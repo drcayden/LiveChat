@@ -1,0 +1,52 @@
+[{
+  "_id": {
+    "$oid": "6525eab4640df65edf6b867c"
+  },
+  "full_name": "DevOps",
+  "email": "dev@0x0.ops",
+  "phone": "0000000000",
+  "password": "$2a$10$sjiW90kMuHfNEGNE9MvBv.JtBD2gbsLFvI0PjjB3IY7yX8aJu0F9C",
+  "date": {
+    "$date": "2023-10-11T00:22:12.350Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "6525ead7640df65edf6b8686"
+  },
+  "full_name": "System User",
+  "email": "system@0x0.ops",
+  "phone": "1111111111",
+  "password": "$2a$10$nwXxQZjcsm7qRZUcVDK3hezMck6ud1Bqk0G7R..apzYk4ZXoF./fK",
+  "date": {
+    "$date": "2023-10-11T00:22:47.703Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "6525eaf4640df65edf6b8690"
+  },
+  "full_name": "Cayden Chung",
+  "email": "drcayden720@gmail.com",
+  "phone": "7077081846",
+  "password": "$2a$10$JYtAbftE80.a7MAjg1a4heFo3RiQoe9fBUk4hZVqWwrZ2J7Cq4rkO",
+  "date": {
+    "$date": "2023-10-11T00:23:16.179Z"
+  },
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "6525eb17640df65edf6b869a"
+  },
+  "full_name": "Selttey Chung",
+  "email": "selttey@thedog.com",
+  "phone": "2222222222",
+  "password": "$2a$10$VyVoIazSX3HVepKyHNJwjuYD6U.mMjDeY3012FxOd566bIUgVtW6K",
+  "date": {
+    "$date": "2023-10-11T00:23:51.843Z"
+  },
+  "__v": 1
+}]

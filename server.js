@@ -59,11 +59,14 @@ const server = app.listen(PORT, () =>
 	console.log(`Server started on port ${PORT}`)
 );
 
+// Setup Socket Server
 const io = require("socket.io")(server, {
 	cors: {
 		origin: "*",
 		methods: ["GET", "POST"],
 	},
+	pingInterval: 20000,
+	pingTimeout: 10000
 });
 
 app.use(cors());
@@ -91,6 +94,9 @@ io.use((socket, next) => {
 		// Socket.decoded.user contains id and full_name
 		const { id, full_name } = socket.decoded.user;
 
+		// Add the room property to the socket
+		socket.room = room;
+
 		manager.addUserToRoom({ id, socketId: socket.id, name: full_name, room });
 
 		const users = manager.getUsersFromRoom(room);
@@ -101,14 +107,31 @@ io.use((socket, next) => {
 			});
 		});
 
-		manager.getAllRoomInfo();
+		users.forEach((user) => {
+			socket.to(user.socketId).emit("usersListChanged", {
+				users
+			});
+		});
 
-		callback("success");
+		callback({status: "success", userList: users});
 	});
+	socket.on("disconnect", (reason) => {
+		let users = [];
+		try {
+			users = manager.removeUserFromRoom(socket.id);
+		} catch (err) {
+			console.log(err)
+		}
+
+		users?.forEach((user) => {
+			socket.to(user.socketId).emit("usersListChanged", {
+				users
+			});
+		});
+	})
 	socket.on("sendMessage", ({ id, room, message, date }) => {
 		const users = manager.getUsersFromRoom(room);
 
-		// if (users?.length > 1) {
 		users.forEach((user) => {
 			socket.to(user.socketId).emit("message", {
 				_id: id,
@@ -119,16 +142,6 @@ io.use((socket, next) => {
 				date,
 			});
 		});
-		// }
-
-		// console.log({
-		// 	_id: id,
-		// 	parent_chat: room,
-		// 	sender: socket.decoded.user.id,
-		// 	user: socket.decoded.user.full_name,
-		// 	msg: message,
-		// 	date,
-		// });
 	});
 });
 

@@ -10,6 +10,7 @@ import { selectToken, selectUser } from "../../reducers/authReducer";
 import styles from "./styles/chatroom.module.css";
 import VideoSection from "./VideoSection";
 import ChatSection from "./ChatSection";
+import ChatDrawer from "./ChatDrawer";
 import { io } from "socket.io-client";
 import { CHAT_RCVMSG_SUCCESS, CHAT_SNDMSG_SUCCESS } from "../../actions/types";
 import { nanoid } from "nanoid";
@@ -30,6 +31,7 @@ const ChatRoom = () => {
 
 	const [connected, setConnected] = useState(false);
 	const [chatId, setChatId] = useState("");
+	const [activeUsers, setActiveUsers] = useState([]);
 
 	// 1. Check the list of chats in the currently logged in user (Redux store)
 	// Use selector to get the list of chats
@@ -74,9 +76,20 @@ const ChatRoom = () => {
 		});
 	});
 
-	// socket.on("notification", (data) => {
-	// 	console.log(data);
-	// });
+	// Socket event for connection and disconnection events from the room
+	socket.on("usersListChanged", (users) => {
+		console.log("usersListChanged", users.users);
+		if (users.users) {
+			// Loop through all of users.users and append to an array
+			// Call setActiveUsers with that array
+			let userIds = [];
+			users.users.forEach((user) => {
+				userIds.push(user.id);
+			});
+			setActiveUsers(userIds);
+			console.log('active users set')
+		}
+	});
 
 	const joinRoom = (URLID) => {
 		socket.emit(
@@ -87,8 +100,13 @@ const ChatRoom = () => {
 				room: URLID,
 			},
 			(callRes) => {
-				if (callRes === "success") {
+				if (callRes.status === "success") {
 					setConnected(true);
+					let userIds = [];
+					callRes.userList.forEach((user) => {
+						userIds.push(user.id);
+					});
+					setActiveUsers(userIds);
 				} else {
 					alert(callRes);
 				}
@@ -152,6 +170,7 @@ const ChatRoom = () => {
 					chatId={chatId}
 					sendSocketMessage={sendMessage}
 				/>
+					<ChatDrawer activeUsers={activeUsers} />
 			</Grid>
 		</Grid>
 	);

@@ -20,7 +20,6 @@ const NavBar = () => {
 	const pagesAuth = [
 		<Link to="/chats">Find Chats</Link>,
 		<Link to="/profile">Profile</Link>,
-		// <Link to="/appdownload">GET THE APP!</Link>,
 		<a onClick={() => onLogoutClick()}>Logout</a>,
 	];
 

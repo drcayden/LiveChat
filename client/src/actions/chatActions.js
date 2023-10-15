@@ -16,6 +16,8 @@ import {
 	CHAT_GETMSGID_SUCCESS,
 	CHAT_SNDMSG_FAILED,
 	CHAT_SNDMSG_SUCCESS,
+	CHAT_PROMOTE_SUCCESS,
+	CHAT_BANUSER_SUCCESS
 } from "./types";
 import { setToken } from "../util/setToken";
 
@@ -222,5 +224,55 @@ export const sendMessageFromId = (content, parent_chat) => async (dispatch) => {
 			type: CHAT_SNDMSG_FAILED,
 		});
 		console.error(err);
+	}
+};
+
+export const promoteUser = (chatId, userId) => async (dispatch) => {
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	try {
+		const res = await axios.patch(`/api/chat/${chatId}/promote/${userId}`);
+
+		dispatch({
+			type: CHAT_PROMOTE_SUCCESS,
+			payload: res.data.chat,
+		});
+	} catch (err) {
+		dispatch({
+			type: CHAT_FAILED,
+		});
+		console.error(err);
+	}
+};
+
+export const banUserFromChat = (chat_id, user) => async (dispatch) => {
+	const config = {
+		headers: {
+			"Content-Type": "application/json",
+		},
+	};
+
+	if (localStorage.token) {
+		setToken(localStorage.token);
+	} else {
+		setToken(null);
+	}
+
+	const body = JSON.stringify({ ban_user: user });
+
+	try {
+		const res = await axios.put(`/api/chat/${chat_id}/banUser`, body, config);
+		dispatch({
+			type: CHAT_BANUSER_SUCCESS,
+			payload: res.data.chat,
+		});
+	} catch (err) {
+		dispatch({
+			type: CHAT_FAILED,
+		});
 	}
 };

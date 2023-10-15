@@ -40,7 +40,6 @@ const ChatSection = ({ chat, chatId, sendSocketMessage }) => {
 
 	return (
 		<Grid container item xs={12} className={styles.chatSection}>
-			<ChatDrawer />
 			<Grid item xs={12} className={styles.messages}>
 				{messages?.map((message) => {
 					changed = false;

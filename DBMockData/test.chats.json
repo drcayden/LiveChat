@@ -1,0 +1,109 @@
+[{
+  "_id": {
+    "$oid": "6525eba3640df65edf6b86a4"
+  },
+  "chat_name": "Official Chat",
+  "users": [
+    {
+      "id": "6525eab4640df65edf6b867c",
+      "user_name": "DevOps",
+      "_id": {
+        "$oid": "6525eba3640df65edf6b86a5"
+      }
+    },
+    {
+      "id": "6525ead7640df65edf6b8686",
+      "user_name": "System User",
+      "_id": {
+        "$oid": "6525ec60640df65edf6b8718"
+      }
+    },
+    {
+      "id": "6525eaf4640df65edf6b8690",
+      "user_name": "Cayden Chung",
+      "_id": {
+        "$oid": "6525ec75640df65edf6b872a"
+      }
+    },
+    {
+      "id": "6525eb17640df65edf6b869a",
+      "user_name": "Selttey Chung",
+      "_id": {
+        "$oid": "6525ec99640df65edf6b873a"
+      }
+    }
+  ],
+  "chat_admin": "6525eab4640df65edf6b867c",
+  "chat_description": "This is the LiveChat Official Chat. This is where bug fixes and new features go and our announced.",
+  "publicity": true,
+  "date": {
+    "$date": "2023-10-11T00:26:11.022Z"
+  },
+  "__v": 3
+},
+{
+  "_id": {
+    "$oid": "6525ebde640df65edf6b86a9"
+  },
+  "chat_name": "RuleKook",
+  "users": [
+    {
+      "id": "6525ead7640df65edf6b8686",
+      "user_name": "System User",
+      "_id": {
+        "$oid": "6525ebde640df65edf6b86aa"
+      }
+    }
+  ],
+  "chat_admin": "6525ead7640df65edf6b8686",
+  "chat_description": "This is where the LiveChat community guidelines go. THIS IS NOT A TERMS AND CONDITIONS.",
+  "publicity": true,
+  "date": {
+    "$date": "2023-10-11T00:27:10.061Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6525ebfe640df65edf6b86ae"
+  },
+  "chat_name": "sia_eye Server",
+  "users": [
+    {
+      "id": "6525eaf4640df65edf6b8690",
+      "user_name": "Cayden Chung",
+      "_id": {
+        "$oid": "6525ebfe640df65edf6b86af"
+      }
+    }
+  ],
+  "chat_admin": "6525eaf4640df65edf6b8690",
+  "chat_description": "Memes and other jokes go here.",
+  "publicity": false,
+  "date": {
+    "$date": "2023-10-11T00:27:42.847Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6525ec19640df65edf6b86b3"
+  },
+  "chat_name": "Dogs are better than Cats.",
+  "users": [
+    {
+      "id": "6525eb17640df65edf6b869a",
+      "user_name": "Selttey Chung",
+      "_id": {
+        "$oid": "6525ec19640df65edf6b86b4"
+      }
+    }
+  ],
+  "chat_admin": "6525eb17640df65edf6b869a",
+  "chat_description": "heheheheehhe",
+  "publicity": true,
+  "date": {
+    "$date": "2023-10-11T00:28:09.501Z"
+  },
+  "__v": 0
+}]

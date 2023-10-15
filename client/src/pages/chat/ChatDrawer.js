@@ -16,7 +16,7 @@ import { toggleSidebar } from "../../actions/interfaceActions";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import UserList from "./UserList";
 
-const ChatDrawer = () => {
+const ChatDrawer = ({activeUsers}) => {
 	const dispatch = useDispatch();
 	const open = useSelector(selectIsSidebarOpen);
 	return (
@@ -36,78 +36,11 @@ const ChatDrawer = () => {
 				<IconButton onClick={() => dispatch(toggleSidebar())}>
 					<ChevronRightIcon />
 				</IconButton>
-				<Button>Add User</Button>
 				<Divider />
-				<TextField />
-				<IconButton>
-					<FontAwesomeIcon icon="fa-solid fa-user-plus" />
-				</IconButton>
-				<UserList/>
+				<UserList activeUsers={activeUsers}/>
 			</div>
 		</Drawer>
 	);
 };
 
 export default ChatDrawer;
-
-// export default function PersistentDrawerRight() {
-//   const theme = useTheme();
-//   const [open, setOpen] = React.useState(false);
-
-//   const handleDrawerOpen = () => {
-//     setOpen(true);
-//   };
-
-//   const handleDrawerClose = () => {
-//     setOpen(false);
-//   };
-
-//   return (
-//     <Box sx={{ display: "flex" }}>
-//       <CssBaseline />
-//       <AppBar position="fixed" open={open}>
-//         <Toolbar>
-//           <Typography variant="h6" noWrap sx={{ flexGrow: 1 }} component="div">
-//             Chat - () users online.
-//           </Typography>
-//           <IconButton
-//             color="inherit"
-//             aria-label="open drawer"
-//             edge="end"
-//             onClick={handleDrawerOpen}
-//             sx={{ ...(open && { display: "none" }) }}
-//           >
-//             <MenuIcon />
-//           </IconButton>
-//         </Toolbar>
-//       </AppBar>
-//       <Main open={open}>
-//         <DrawerHeader />
-//         Hello World!
-//       </Main>
-//       <Drawer
-//         sx={{
-//           width: drawerWidth,
-//           flexShrink: 0,
-//           "& .MuiDrawer-paper": {
-//             width: drawerWidth
-//           }
-//         }}
-//         variant="persistent"
-//         anchor="right"
-//         open={open}
-//       >
-//         <DrawerHeader>
-//           <IconButton onClick={handleDrawerClose}>
-//             {theme.direction === "rtl" ? (
-//               <ChevronLeftIcon />
-//             ) : (
-//               <ChevronRightIcon />
-//             )}
-//           </IconButton>
-//         </DrawerHeader>
-//         <Divider />
-//       </Drawer>
-//     </Box>
-//   );
-// }

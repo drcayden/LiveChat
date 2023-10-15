@@ -18,18 +18,25 @@ const ChatSchema = new Schema({
 			}
 		}
 	],
+	banned_users: [
+		{
+			id: {
+				type: String,
+				required: true
+			},
+			user_name: {
+				type: String,
+				required: true
+			}
+		}
+	],
 	chat_admin: {
-		type: Schema.Types.ObjectId,
-		ref: "user",
+		type: String,
 		required: true,
 	},
 	livestream_url: {
 		type: String,
 	},
-	// latest_message: {
-	// 	type: Schema.Types.ObjectId,
-	// 	ref: "message",
-	// },
 	chat_description: {
 		type: String,
 	},

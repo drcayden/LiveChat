@@ -9,6 +9,7 @@ module.exports = class SocketManager {
 
 	constructor() {
 		this.rooms = {};
+		this.roomMapping = {};
 		this.numRooms = 0;
 		this.numUsers = 0;
 		this.createdAt = new Date();
@@ -39,13 +40,16 @@ module.exports = class SocketManager {
 	}
 
 	// Add a user to a room, create the room if it doesn't exist
-	addUserToRoom(user) {
-		if (!this.rooms[user.room]) {
-			this.rooms[user.room] = new SocketRoom(user.room, user);
-			return this.rooms[user.room].room_id;
+	addUserToRoom(userData) {
+		if (!this.rooms[userData.room]) {
+			this.rooms[userData.room] = new SocketRoom(userData.room, userData);
+			this.roomMapping[userData.socketId] = userData.room;
+			return this.rooms[userData.room].room_id;
 		}
-		this.rooms[user.room].addUser(user);
-		return this.rooms[user.room].room_id;
+
+		this.rooms[userData.room].addUser(userData);
+		this.roomMapping[userData.socketId] = userData.room;
+		return this.rooms[userData.room].room_id;
 	}
 
 	getUsersFromRoom(room_id) {
@@ -53,12 +57,11 @@ module.exports = class SocketManager {
 		return this.rooms[room_id].getUsers();
 	}
 
-	// Remove a user from a room
-	removeUserFromRoom(user) {
-		if (!this.rooms[user.room]) return;
-		return this.rooms[user.room].removeUser(user);
+	removeUserFromRoom(socketId) {
+		if (!this.roomMapping[socketId]) {
+			return
+		}
+		const room_id = this.roomMapping[socketId];
+		return this.rooms[room_id].removeUser(socketId);
 	}
-
-	// TODO
-	// Job to remove all unused rooms so that they don't take up memory
 };
