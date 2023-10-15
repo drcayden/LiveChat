@@ -28,7 +28,7 @@ router.post(
 
 		try {
 			// Get the chat
-			const chat = await Chat.findById(parent_chat);
+			const chat = await Chat.findOne({ _id: parent_chat, banned_users: {$not: {$elemMatch: {id: sender}}}});;
 			if (!chat) {
 				return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
 			}
@@ -56,7 +56,7 @@ router.post(
 router.get("/:chatId", auth, async (req, res) => {
 	try {
 		// Get the chat
-		const chat = await Chat.findById(req.params.chatId);
+		const chat = await Chat.findOne({ _id: req.params.chatId, banned_users: {$not: {$elemMatch: {id: req.user.id}}}});;
 		if (!chat) {
 			return res.status(404).json({ errors: [{ msg: "Chat not found" }] });
 		}

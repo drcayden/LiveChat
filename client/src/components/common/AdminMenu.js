@@ -5,7 +5,7 @@ import MenuItem from '@mui/material/MenuItem';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useDispatch } from 'react-redux';
-import { promoteUser } from '../../actions/chatActions';
+import { banUserFromChat, promoteUser } from '../../actions/chatActions';
 import { selectChat } from '../../reducers/chatReducer';
 
 export default function AdminMenu({user, chatId}) {
@@ -22,13 +22,11 @@ export default function AdminMenu({user, chatId}) {
     setAnchorEl(null);
   };
   const onUserBan = () => {
+    dispatch(banUserFromChat(chatId, user.id));
     handleClose();
   };
   const onPromote = () => {
     dispatch(promoteUser(chatId, user.id));
-    console.log("promote user")
-    console.log(user.id);
-    console.log(chatId);
     handleClose();
   }
 

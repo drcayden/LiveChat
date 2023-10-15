@@ -18,6 +18,18 @@ const ChatSchema = new Schema({
 			}
 		}
 	],
+	banned_users: [
+		{
+			id: {
+				type: String,
+				required: true
+			},
+			user_name: {
+				type: String,
+				required: true
+			}
+		}
+	],
 	chat_admin: {
 		type: String,
 		required: true,
