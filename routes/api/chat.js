@@ -14,6 +14,7 @@ router.post(
 	[
 		check("chat_name", "Chat Name invalid or not found").notEmpty(),
 		check("publicity", "Publicity invalid not found").isBoolean(),
+		check("livestream_url", "Live stream url invalid or not found").isURL(),
 	],
 	async (req, res) => {
 		const errors = validationResult(req);

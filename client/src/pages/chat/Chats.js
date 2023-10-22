@@ -65,6 +65,7 @@ const Chats = () => {
 	const [chatName, setChatName] = useState("");
 	const [chatDescription, setChatDescription] = useState("");
 	const [chatPublicity, setChatPublicity] = useState(false);
+	const [chatLiveStreamUrl, setChatLiveStreamURL] = useState("");
 
 	const handleCCOpen = () => {
 		setCreateChatOpen(true);
@@ -79,7 +80,19 @@ const Chats = () => {
 			alert("Chat name cannot be empty!");
 			return;
 		}
-		dispatch(createNewChat(chatName, chatDescription, chatPublicity));
+		if (chatLiveStreamUrl === "") {
+			alert("Live Stream URL can not be empty!");
+			return;
+		}
+
+		// https://www.youtube.com/watch?v=jfKfPfyJRdk
+		// Make sure the url contains "youtube.com/watch?v="
+		if (!chatLiveStreamUrl.includes("youtube.com/watch?v=")) {
+			alert("Only YouTube is allowed and should follow the form: www.youtube.com/watch?v=XXXXXXXXXXX");
+			return;
+		}
+
+		dispatch(createNewChat(chatName, chatDescription, chatPublicity, chatLiveStreamUrl));
 		handleCCClose();
 	};
 
@@ -147,7 +160,7 @@ const Chats = () => {
 				</Grid>
 			</Grid>
 			<Dialog open={createChatOpen} onClose={handleCCClose}>
-				<DialogTitle>Create a new chat!</DialogTitle>
+				<DialogTitle className={styles.dialogTitle}>Create a new chat!</DialogTitle>
 				<DialogContent>
 					<FormGroup>
 						<TextField
@@ -166,6 +179,15 @@ const Chats = () => {
 							fullWidth
 							variant="standard"
 							onChange={(e) => setChatDescription(e.target.value)}
+						/>
+						<TextField
+							id="chat_live_stream_url"
+							label="Live Stream URL"
+							type="text"
+							fullWidth
+							required
+							variant="standard"
+							onChange={(e) => setChatLiveStreamURL(e.target.value)}
 						/>
 						<FormControlLabel
 							control={<Checkbox />}
