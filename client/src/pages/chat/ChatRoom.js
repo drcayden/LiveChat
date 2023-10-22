@@ -5,7 +5,7 @@ import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import { useDispatch, useSelector } from "react-redux";
 import { addUserToChat, getChatFromId, getMessagesFromId } from "../../actions/chatActions";
-import { selectChat, selectMessages } from "../../reducers/chatReducer";
+import { selectChat, selectMessages, selectError } from "../../reducers/chatReducer";
 import { selectToken, selectUser } from "../../reducers/authReducer";
 import styles from "./styles/chatroom.module.css";
 import VideoSection from "./VideoSection";
@@ -14,6 +14,8 @@ import ChatDrawer from "./ChatDrawer";
 import { io } from "socket.io-client";
 import { CHAT_RCVMSG_SUCCESS, CHAT_SNDMSG_SUCCESS } from "../../actions/types";
 import { nanoid } from "nanoid";
+import { useNavigate } from "react-router-dom";
+
 
 const ENDPOINT = "http://localhost:3000";
 
@@ -28,10 +30,13 @@ const ChatRoom = () => {
 	const dispatch = useDispatch();
 	const selectedChat = useSelector(selectChat);
 	const selectedUser = useSelector(selectUser);
+	const selectedError = useSelector(selectError);
 
 	const [connected, setConnected] = useState(false);
 	const [chatId, setChatId] = useState("");
 	const [activeUsers, setActiveUsers] = useState([]);
+
+	const navigate = useNavigate();
 
 	// 1. Check the list of chats in the currently logged in user (Redux store)
 	// Use selector to get the list of chats
@@ -61,6 +66,13 @@ const ChatRoom = () => {
 			}
 		}
 	}, [selectedChat])
+
+	useEffect(() => {
+		if (selectedError.code === 404) {
+			// return <Navigate to="/error/chatroomnotfound"/>
+			navigate(`/error/chatroom/${chatId}/notfound/`);
+		}
+	}, [selectedError])
 
 	socket.on("message", ({ _id, parent_chat, sender, user, msg, date }) => {
 		dispatch({
@@ -130,7 +142,7 @@ const ChatRoom = () => {
 		if (
 			selectedUser &&
 			selectedChat &&
-			selectedUser !== {} &&
+			selectedUser._id &&
 			selectedChat._id &&
 			!connected
 		) {
