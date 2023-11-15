@@ -16,6 +16,7 @@ import { login, logout } from "../../actions/authActions";
 
 import { useDispatch, useSelector } from "react-redux";
 import { selectAuth } from "../../reducers/authReducer";
+import { setAlert } from "../../actions/alertActions";
 
 const Login = () => {
 	const isAuthed = useSelector(selectAuth);
@@ -27,6 +28,12 @@ const Login = () => {
 	if (isAuthed) {
 		return <Navigate to="/chats" />;
 	}
+
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		if(email === "" || password === "") return dispatch(setAlert("Please fill in all fields", 3000, "top-right", "error"));
+		dispatch(login(email, password));
+	};
 
 	return (
 		<div className="page">
@@ -57,7 +64,7 @@ const Login = () => {
 							</ul>
 							<Button
 								variant="contained"
-								onClick={() => dispatch(login(email, password))}
+								onClick={(e) => handleSubmit(e)}
 							>
 								Login
 							</Button>

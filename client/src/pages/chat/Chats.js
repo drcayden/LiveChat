@@ -32,6 +32,7 @@ import {
 } from "../../reducers/chatReducer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import CreateChatDialog from "../../components/common/CreateChatDialog";
+import { setAlert } from "../../actions/alertActions";
 
 const Chats = () => {
 	const dispatch = useDispatch();
@@ -77,18 +78,20 @@ const Chats = () => {
 
 	const handleCCSubmit = () => {
 		if (chatName === "") {
-			alert("Chat name cannot be empty!");
+			dispatch(setAlert("Chat name cannot be enpty!", 3000, "top-right", "error"));
 			return;
 		}
 		if (chatLiveStreamUrl === "") {
-			alert("Live Stream URL can not be empty!");
+			dispatch(setAlert("Live Stream URL cannot be enpty!", 3000, "top-right", "error"));
 			return;
 		}
 
 		// https://www.youtube.com/watch?v=jfKfPfyJRdk
 		// Make sure the url contains "youtube.com/watch?v="
 		if (!chatLiveStreamUrl.includes("youtube.com/watch?v=")) {
-			alert("Only YouTube is allowed and should follow the form: www.youtube.com/watch?v=XXXXXXXXXXX");
+			dispatch(setAlert("Only YouTube is allowed and should follow the form:\nwww.youtube.com/watch?v=XXXXXXXXXXX",
+							  3000, "top-right", "error"));
+			
 			return;
 		}
 

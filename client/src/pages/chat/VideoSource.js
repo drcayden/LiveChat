@@ -1,6 +1,9 @@
 import React, {useState, useEffect} from "react";
 import { useSelector } from "react-redux";
 import { selectChat } from "../../reducers/chatReducer";
+import YouTube from "react-youtube";
+
+import styles from "./styles/videosource.module.css";
 
 const VideoSource = () => {
 	const selectedChat = useSelector(selectChat);
@@ -13,17 +16,27 @@ const VideoSource = () => {
 		}
 	}, [selectedChat])
 
+	const options = {
+		playerVars: {
+			autoplay: 1,
+		  	controls: 0,
+			disablekb: 1,
+			rel: 0,
+		},
+	};
+
+	// const playerOnReady = (e) => {
+	// 	e.target.playVideo();
+	// }
+
+	// const playerOnClick = (e) => {
+	// 	e.preventDefault();
+	// }
+
 	return (
 		<>
 			{videoId
-				?   <iframe width="100%"
-						height="100%"
-						src={`https://www.youtube-nocookie.com/embed/${videoId}?si=WTkOe7DhXfYwYZV3&autoplay=1&rel=0&disablekb=1`}
-						title="LiveChat Stream Player powered by YouTube"
-						frameborder="0"
-						allow="accelerometer; autoplay; encrypted-media; gyroscope; sandbox;"
-						allowfullscreen>
-					</iframe>
+				? <YouTube videoId={videoId} opts={options} id="video" className={styles.ytPlayer} iframeClassName={styles.iframeYtPlayer}/>
 				: <h1>There is no video to show.</h1>
 			}
 		</>

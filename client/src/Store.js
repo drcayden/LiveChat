@@ -6,12 +6,14 @@ import thunk from "redux-thunk";
 import authReducer from "./reducers/authReducer";
 import chatReducer from "./reducers/chatReducer";
 import interfaceReducer from "./reducers/interfaceReducer";
+import alertReducer from "./reducers/alertReducer";
 
 const Store = configureStore({
 	reducer: {
 		auth: authReducer,
 		chat: chatReducer,
 		interface: interfaceReducer,
+		alert: alertReducer
 	},
 	middleware: [thunk],
 	devTools: true,

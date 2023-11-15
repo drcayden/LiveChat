@@ -23,6 +23,7 @@ import { selectAuth } from "../../reducers/authReducer";
 
 import { register } from "../../actions/authActions";
 import { Navigate } from "react-router-dom";
+import { setAlert } from "../../actions/alertActions";
 
 const Register = () => {
 	const isAuthed = useSelector(selectAuth);
@@ -31,7 +32,15 @@ const Register = () => {
 	const [name, setName] = useState("");
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
+	const [confirmPassword, setConfirmPassword] = useState("");
 	const [phone, setPhone] = useState("");
+
+	const handleSubmit = (e) => {
+		e.preventDefault();
+		if(name === "" || phone === "" || email === "" || password === "" || confirmPassword === "") return dispatch(setAlert("Please fill in all fields", 3000, "top-right", "error"));
+		if (password !== confirmPassword) return dispatch(setAlert("The passwords don't match!", 3000, "top-right", "error"))
+		dispatch(register(name, email, password, phone));
+	};
 
 	if (isAuthed) {
 		return <Navigate to="/chats" />;
@@ -64,6 +73,12 @@ const Register = () => {
 							/>
 							<TextField
 								className={styles.textField}
+								label="Confirm Password"
+								type="password"
+								onChange={(e) => setConfirmPassword(e.target.value)}
+							/>
+							<TextField
+								className={styles.textField}
 								label="Phone"
 								type="phone"
 								onChange={(e) => setPhone(e.target.value)}
@@ -75,7 +90,7 @@ const Register = () => {
 							</ul>
 							<Button
 								variant="contained"
-								onClick={() => dispatch(register(name, email, password, phone))}
+								onClick={(e) => handleSubmit(e)}
 							>
 								REGISTER!
 							</Button>
