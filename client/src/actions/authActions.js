@@ -9,6 +9,7 @@ import {
 	AUTH_FAILED,
 } from "./types";
 import { setToken } from "../util/setToken";
+import { setAlert } from "./alertActions";
 
 export const getUserInfo = () => async (dispatch) => {
 	if (localStorage.token) {
@@ -47,12 +48,13 @@ export const login = (email, password) => async (dispatch) => {
 			type: LOGIN_SUCCESS,
 			payload: token,
 		});
-
 		dispatch(getUserInfo());
+		dispatch(setAlert('You actually remembered your password', 3000, 'top-right', 'success'))
 	} catch (err) {
 		dispatch({
 			type: LOGIN_FAILED,
 		});
+		dispatch(setAlert('Your password failed you', 3000, 'top-right', 'error'))
 	}
 };
 
@@ -82,9 +84,16 @@ export const register =
 			});
 
 			dispatch(getUserInfo());
+			dispatch(setAlert("Register successful! Welcome to LiveChat!", 3000, 'top-right', 'success'))
 		} catch (err) {
 			dispatch({
 				type: REGISTER_FAILED,
+			});
+
+			console.log(err.response.data.errors);
+			const errors = err.response.data.errors;
+			errors.forEach((error) => {
+				dispatch(setAlert(error.msg, 3000, 'top-right', 'error'));	
 			});
 		}
 	};

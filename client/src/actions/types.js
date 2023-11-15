@@ -33,3 +33,7 @@ export const CHAT_PROMOTE_SUCCESS = "chat/CHAT_PROMOTE_SUCCESS"
 export const CHAT_BANUSER_SUCCESS = "chat/CHAT_BANUSER_SUCCESS";
 
 export const SIDEBAR_TOGGLE = "interface/SIDEBAR_TOGGLE";
+
+export const SET_ALERT = "alert/SET_ALERT";
+export const REMOVE_ALERT = "alert/REMOVE_ALERT";
+export const CLOSE_ALERT = "alert/CLOSE_ALERT";

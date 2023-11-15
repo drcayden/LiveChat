@@ -36,6 +36,7 @@ const ChatSchema = new Schema({
 	},
 	livestream_url: {
 		type: String,
+		required: true
 	},
 	chat_description: {
 		type: String,

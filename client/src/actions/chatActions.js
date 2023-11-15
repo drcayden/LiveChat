@@ -62,7 +62,7 @@ export const getAllPublicChats = () => async (dispatch) => {
 };
 
 export const createNewChat =
-	(chat_name, chat_description, publicity) => async (dispatch) => {
+	(chat_name, chat_description, publicity, livestream_url) => async (dispatch) => {
 		const config = {
 			headers: {
 				"Content-Type": "application/json",
@@ -79,6 +79,7 @@ export const createNewChat =
 			chat_name,
 			chat_description,
 			publicity,
+			livestream_url
 		});
 
 		try {

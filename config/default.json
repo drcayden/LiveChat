@@ -1,4 +1,5 @@
 {
     "jwtSecret": "0xenwjfnQ'phODU8732H8P+(_)bl:l|AFETGE",
-    "mongoURI": "mongodb+srv://admin:Ub1j1eNgnotK3AUS@cluster0.5e63ukp.mongodb.net/?retryWrites=true&w=majority"
+    "mongoURIbackup": "mongodb+srv://admin:Ub1j1eNgnotK3AUS@cluster0.5e63ukp.mongodb.net/?retryWrites=true&w=majority",
+    "mongoURI": "mongodb+srv://serveruser:1dAHDHORDXvEovnR@livechat-preview.ya8pltt.mongodb.net/?retryWrites=true&w=majority"
 }
