@@ -143,6 +143,19 @@ io.use((socket, next) => {
 			});
 		});
 	});
+	// Send real time updates for chat_level changes
+	socket.on("sendNotification", ({room, type, date}) => {
+		const users = manager.getUsersFromRoom(room);
+		
+		const notification = {
+			type,
+			date,
+		};
+
+		users.forEach((user) => {
+			socket.to(user.socketId).emit("notification", notification);
+		});
+	});
 });
 
 console.log("Server started");

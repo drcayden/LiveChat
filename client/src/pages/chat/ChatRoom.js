@@ -5,14 +5,14 @@ import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import { useDispatch, useSelector } from "react-redux";
 import { addUserToChat, getChatFromId, getMessagesFromId } from "../../actions/chatActions";
-import { selectChat, selectMessages, selectError } from "../../reducers/chatReducer";
+import { selectChat, selectMessages, selectError, selectNotification } from "../../reducers/chatReducer";
 import { selectToken, selectUser } from "../../reducers/authReducer";
 import styles from "./styles/chatroom.module.css";
 import VideoSection from "./VideoSection";
 import ChatSection from "./ChatSection";
 import ChatDrawer from "./ChatDrawer";
 import { io } from "socket.io-client";
-import { CHAT_RCVMSG_SUCCESS, CHAT_SNDMSG_SUCCESS } from "../../actions/types";
+import { CHAT_RCVMSG_SUCCESS, CHAT_RCVNTF_SUCCESS, CHAT_SNDMSG_SUCCESS } from "../../actions/types";
 import { nanoid } from "nanoid";
 import { useNavigate } from "react-router-dom";
 
@@ -31,6 +31,7 @@ const ChatRoom = () => {
 	const selectedChat = useSelector(selectChat);
 	const selectedUser = useSelector(selectUser);
 	const selectedError = useSelector(selectError);
+	const selectedNotification = useSelector(selectNotification);
 
 	const [connected, setConnected] = useState(false);
 	const [chatId, setChatId] = useState("");
@@ -58,7 +59,6 @@ const ChatRoom = () => {
 			}
 
 			if (!inChat) {
-				console.log("we are not in the chat")
 				// Call a route to add our user to the chat
 				dispatch(addUserToChat(selectedChat._id, selectedUser._id))
 
@@ -87,10 +87,18 @@ const ChatRoom = () => {
 			},
 		});
 	});
+	
+	socket.on("notification", ({type, date}) => {
+		// Console log the entire notification object
+		dispatch({
+			type: CHAT_RCVNTF_SUCCESS,
+			payload: {type, date},
+		});
+
+	});
 
 	// Socket event for connection and disconnection events from the room
 	socket.on("usersListChanged", (users) => {
-		console.log("usersListChanged", users.users);
 		if (users.users) {
 			// Loop through all of users.users and append to an array
 			// Call setActiveUsers with that array
@@ -99,9 +107,9 @@ const ChatRoom = () => {
 				userIds.push(user.id);
 			});
 			setActiveUsers(userIds);
-			console.log('active users set')
 		}
 	});
+	
 
 	const joinRoom = (URLID) => {
 		socket.emit(
@@ -138,6 +146,16 @@ const ChatRoom = () => {
 		socket.emit("sendMessage", msgObj);
 	};
 
+	const sendNotification = (type) => {
+		const notifObj = {
+			room: chatId,
+			type,
+			date: new Date()
+		};
+
+		socket.emit("sendNotification", notifObj);
+	}
+
 	useEffect(() => {
 		if (
 			selectedUser &&
@@ -151,11 +169,13 @@ const ChatRoom = () => {
 	}, [selectedChat, selectedUser, chatId]);
 
 	useEffect(() => {
+		console.log("UseEffect triggered for selectedNotification");
 		if (chatId) {
+			console.log('Inside chatId if statement');
 			dispatch(getChatFromId(chatId));
 			dispatch(getMessagesFromId(chatId));
 		}
-	}, [chatId]);
+	}, [chatId, selectedNotification]);
 
 	return (
 		<Grid container className={styles.chatRoom}>
@@ -181,8 +201,9 @@ const ChatRoom = () => {
 					chat={selectedChat}
 					chatId={chatId}
 					sendSocketMessage={sendMessage}
+					
 				/>
-					<ChatDrawer activeUsers={activeUsers} />
+					<ChatDrawer activeUsers={activeUsers} sendNotification={sendNotification} />
 			</Grid>
 		</Grid>
 	);
