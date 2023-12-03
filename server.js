@@ -65,8 +65,8 @@ const io = require("socket.io")(server, {
 		origin: "*",
 		methods: ["GET", "POST"],
 	},
-	pingInterval: 20000,
-	pingTimeout: 10000
+	pingInterval: 5000,
+	pingTimeout: 25000
 });
 
 app.use(cors());

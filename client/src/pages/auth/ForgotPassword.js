@@ -2,15 +2,9 @@ import React from "react";
 import {
 	Button,
 	Typography,
-	IconButton,
-	Toolbar,
-	Box,
-	AppBar,
 	TextField,
 	Paper,
-	Link,
 	Grid,
-	Container,
 	Stack,
 } from "@mui/material";
 import styles from "./styles/auth.module.css";

@@ -1,29 +1,27 @@
 import React, { useEffect, useState } from "react";
 
 // Import container and component
-import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import { useDispatch, useSelector } from "react-redux";
 import { addUserToChat, getChatFromId, getMessagesFromId } from "../../actions/chatActions";
-import { selectChat, selectMessages, selectError, selectNotification } from "../../reducers/chatReducer";
+import { selectChat, selectError, selectNotification } from "../../reducers/chatReducer";
 import { selectToken, selectUser } from "../../reducers/authReducer";
 import styles from "./styles/chatroom.module.css";
 import VideoSection from "./VideoSection";
 import ChatSection from "./ChatSection";
 import ChatDrawer from "./ChatDrawer";
 import { io } from "socket.io-client";
-import { CHAT_RCVMSG_SUCCESS, CHAT_RCVNTF_SUCCESS, CHAT_SNDMSG_SUCCESS } from "../../actions/types";
+import { CHAT_RCVMSG_SUCCESS, CHAT_RCVNTF_SUCCESS } from "../../actions/types";
 import { nanoid } from "nanoid";
 import { useNavigate } from "react-router-dom";
 
 
-const ENDPOINT = "http://localhost:3000";
+const ENDPOINT = "http://192.168.7.102:3000";
 
 const ChatRoom = () => {
 	const token = useSelector(selectToken);
 
 	let socket;
-	let selectedChatCompare;
 
 	socket = io(ENDPOINT, { query: { token } });
 
@@ -65,14 +63,14 @@ const ChatRoom = () => {
 				// TODO: Add the chat to our user's list of chats
 			}
 		}
-	}, [selectedChat])
+	}, [selectedChat, dispatch, selectedUser._id])
 
 	useEffect(() => {
 		if (selectedError.code === 404) {
 			// return <Navigate to="/error/chatroomnotfound"/>
 			navigate(`/error/chatroom/${chatId}/notfound/`);
 		}
-	}, [selectedError])
+	}, [selectedError, chatId, navigate])
 
 	socket.on("message", ({ _id, parent_chat, sender, user, msg, date }) => {
 		dispatch({
@@ -166,16 +164,14 @@ const ChatRoom = () => {
 		) {
 			joinRoom(window.location.pathname.split("/")[2]);
 		}
-	}, [selectedChat, selectedUser, chatId]);
+	}, [selectedChat, selectedUser, chatId, connected]);
 
 	useEffect(() => {
-		console.log("UseEffect triggered for selectedNotification");
 		if (chatId) {
-			console.log('Inside chatId if statement');
 			dispatch(getChatFromId(chatId));
 			dispatch(getMessagesFromId(chatId));
 		}
-	}, [chatId, selectedNotification]);
+	}, [chatId, selectedNotification, dispatch]);
 
 	return (
 		<Grid container className={styles.chatRoom}>

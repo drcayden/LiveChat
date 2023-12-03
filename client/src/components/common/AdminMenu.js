@@ -1,12 +1,10 @@
 import * as React from 'react';
-import Button from '@mui/material/Button';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useDispatch } from 'react-redux';
 import { banUserFromChat, promoteUser } from '../../actions/chatActions';
-import { selectChat } from '../../reducers/chatReducer';
 
 export default function AdminMenu({user, chatId, sendNotification}) {
   const [anchorEl, setAnchorEl] = React.useState(null);

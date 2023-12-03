@@ -7,7 +7,6 @@ import {
 	Dialog,
 	DialogActions,
 	DialogContent,
-	DialogContentText,
 	DialogTitle,
 	Button,
 	TextField,
@@ -31,7 +30,6 @@ import {
 	selectPublicChats,
 } from "../../reducers/chatReducer";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import CreateChatDialog from "../../components/common/CreateChatDialog";
 import { setAlert } from "../../actions/alertActions";
 
 const Chats = () => {
@@ -41,7 +39,7 @@ const Chats = () => {
 	useEffect(() => {
 		dispatch(getAllPrivateChats());
 		dispatch(getAllPublicChats());
-	}, []);
+	}, [dispatch]);
 
 	// Private Chats
 	const [privateChatList, setPrivateChatList] = useState([]);
@@ -100,26 +98,22 @@ const Chats = () => {
 	};
 
 	useEffect(() => {
-		setWelcomeMessage(formatWelcomeMessage());
-	}, [user]);
-
-	const formatWelcomeMessage = () => {
-		if (!user) return "Welcome Back!";
+		if (!user) return; 
 		const date = new Date();
-
+		
 		if (date.getHours() < 12) {
-			return `Good morning, ${user.full_name}`;
+			setWelcomeMessage(`Good morning, ${user.full_name}`);
 		}
 		if (date.getHours() < 17) {
-			return `Good afternoon, ${user.full_name}`;
+			setWelcomeMessage(`Good afternoon, ${user.full_name}`);
 		}
 		if (date.getHours() < 20) {
-			return `Good evening, ${user.full_name}`;
+			setWelcomeMessage(`Good evening, ${user.full_name}`);
 		}
-
-		return `Good night, ${user.full_name}`;
-	};
-
+		
+		setWelcomeMessage(`Good night, ${user.full_name}`);
+	}, [user]);
+	
 	return (
 		<>
 			<Grid container className={styles.chatsPage}>

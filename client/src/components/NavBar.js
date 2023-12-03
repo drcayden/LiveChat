@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import { Typography, Toolbar, Box, AppBar, rgbToHex } from "@mui/material";
+import React from "react";
+import { Typography, Toolbar, Box, AppBar } from "@mui/material";
 import { Link } from "react-router-dom";
 
 import styles from "./styles/navbar.module.css";
@@ -21,7 +21,7 @@ const NavBar = () => {
 		<Link to="/chats">Find Chats</Link>,
 		// <Link to="/profile">Profile</Link>,
 		// <Link to="/appdownload">GET THE LIVECHAT APPLICATION</Link>,
-		<a onClick={() => onLogoutClick()}>Logout</a>,
+		<a href="/login#" onClick={() => onLogoutClick()}>Logout</a>,
 	];
 
 	const pagesUnauth = [
