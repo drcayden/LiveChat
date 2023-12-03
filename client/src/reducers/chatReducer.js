@@ -7,7 +7,8 @@ const initialState = {
 	loading: true,
 	selectedChat: {},
 	messages: [],
-	error: {}
+	error: {},
+	notification: {}
 };
 
 export const chatReducer = createSlice({
@@ -84,6 +85,12 @@ export const chatReducer = createSlice({
 			state.loading = false;
 			state.selectedChat = action.payload;
 			state.error = {};
+		},
+		CHAT_RCVNTF_SUCCESS: (state, action) => {
+			state.loading = false;
+			// state.notification = [...state.notification, action.payload];
+			state.notification = action.payload
+			state.error = {};
 		}
 	}}
 );
@@ -96,4 +103,5 @@ export const selectPublicChats = (state) => state.chat.publicChats;
 export const selectChat = (state) => state.chat.selectedChat;
 export const selectMessages = (state) => state.chat.messages;
 export const selectError = (state) => state.chat.error;
+export const selectNotification = (state) => state.chat.notification;
 export default chatReducer.reducer;

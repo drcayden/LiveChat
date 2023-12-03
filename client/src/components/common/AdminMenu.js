@@ -8,7 +8,7 @@ import { useDispatch } from 'react-redux';
 import { banUserFromChat, promoteUser } from '../../actions/chatActions';
 import { selectChat } from '../../reducers/chatReducer';
 
-export default function AdminMenu({user, chatId}) {
+export default function AdminMenu({user, chatId, sendNotification}) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
 
@@ -27,6 +27,7 @@ export default function AdminMenu({user, chatId}) {
   };
   const onPromote = () => {
     dispatch(promoteUser(chatId, user.id));
+    sendNotification("ADMIN_CHANGE");
     handleClose();
   }
 

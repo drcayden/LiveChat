@@ -7,26 +7,26 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { nanoid } from 'nanoid';
 import { useSelector } from 'react-redux';
 import AdminMenu from '../../components/common/AdminMenu';
-import { selectChat } from '../../reducers/chatReducer';
+import { selectChat, selectNotification } from '../../reducers/chatReducer';
 import { selectUser } from '../../reducers/authReducer';
 
 
-const UserList = ({activeUsers}) => {
+const UserList = ({activeUsers, sendNotification}) => {
 		const selectedChat = useSelector(selectChat);
 		const selectedUser = useSelector(selectUser);
+    const selectedNotification = useSelector(selectNotification);
 
     const [isAdmin, setIsAdmin] = React.useState(false);
 
     React.useEffect(() => {
       if (selectedChat && selectedUser) {
-        console.log("selectedChat Admin - ", selectedChat.chat_admin, "selectedUser", selectedUser)
         if (selectedChat.chat_admin === selectedUser._id) {
 					setIsAdmin(true);
 					return;
 				}
         setIsAdmin(false);
       }
-		}, [selectedChat, selectedUser]);
+		}, [selectedChat, selectedUser, selectedNotification]);
 
     const [anchorEl, setAnchorEl] = React.useState(null);
     const open = Boolean(anchorEl);
@@ -50,7 +50,7 @@ const UserList = ({activeUsers}) => {
 
               secondaryAction={
                 isAdmin && value.id != selectedUser._id 
-                  ? <AdminMenu user={value} chatId={selectedChat._id} />
+                  ? <AdminMenu sendNotification={sendNotification} user={value} chatId={selectedChat._id} />
                   : null
             }
             >

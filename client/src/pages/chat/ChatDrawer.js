@@ -16,7 +16,7 @@ import { toggleSidebar } from "../../actions/interfaceActions";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import UserList from "./UserList";
 
-const ChatDrawer = ({activeUsers}) => {
+const ChatDrawer = ({activeUsers, sendNotification}) => {
 	const dispatch = useDispatch();
 	const open = useSelector(selectIsSidebarOpen);
 	return (
@@ -37,7 +37,7 @@ const ChatDrawer = ({activeUsers}) => {
 					<ChevronRightIcon />
 				</IconButton>
 				<Divider />
-				<UserList activeUsers={activeUsers}/>
+				<UserList activeUsers={activeUsers} sendNotification={sendNotification}/>
 			</div>
 		</Drawer>
 	);
