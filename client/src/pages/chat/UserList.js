@@ -1,8 +1,5 @@
 import * as React from 'react';
-import Button from '@mui/material/Button';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import { IconButton, List, ListItem, ListItemText } from '@mui/material';
+import { List, ListItem, ListItemText } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { nanoid } from 'nanoid';
 import { useSelector } from 'react-redux';
@@ -28,17 +25,6 @@ const UserList = ({activeUsers, sendNotification}) => {
       }
 		}, [selectedChat, selectedUser, selectedNotification]);
 
-    const [anchorEl, setAnchorEl] = React.useState(null);
-    const open = Boolean(anchorEl);
-
-    const handleClick = (event) => {
-      setAnchorEl(event.currentTarget);
-    };
-
-    const handleClose = () => {
-      setAnchorEl(null);
-    };
-
     return (
       <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
         {selectedChat.users?.map((value) => {
@@ -49,7 +35,7 @@ const UserList = ({activeUsers, sendNotification}) => {
 
 
               secondaryAction={
-                isAdmin && value.id != selectedUser._id 
+                isAdmin && value.id !== selectedUser._id 
                   ? <AdminMenu sendNotification={sendNotification} user={value} chatId={selectedChat._id} />
                   : null
             }

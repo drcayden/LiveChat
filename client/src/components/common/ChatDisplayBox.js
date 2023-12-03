@@ -25,7 +25,7 @@ const ChatDisplayBox = ({ displayChats }) => {
 											</h6>
 										) : (
 											<h6 className={styles.chatSubTitle}>
-												No Description Available. <a href="#">Learn Why.</a>
+												No Description Available.
 											</h6>
 										)}
 										<UserList

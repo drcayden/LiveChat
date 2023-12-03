@@ -1,13 +1,10 @@
 import React from "react";
-import Container from "@mui/material/Container";
 import { Button } from "@mui/material";
 import { setAlert } from "../../actions/alertActions";
 import { useDispatch } from "react-redux";
-import { useSnackbar } from "notistack";
 
 const Home = () => {
 	const dispatch = useDispatch();
-	const { enqueueSnackbar } = useSnackbar();
 
 	return (
 		<div className="page">

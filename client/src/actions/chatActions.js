@@ -165,7 +165,6 @@ export const getChatFromId = (chat_id) => async (dispatch) => {
 
 	try {
 		const res = await axios.get(`/api/chat/${chat_id}`);
-		console.log(res.data.chat);
 		dispatch({
 			type: CHAT_GETCFID_SUCCESS,
 			payload: res.data.chat,

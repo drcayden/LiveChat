@@ -8,7 +8,7 @@ const Alert = () => {
 
     const [displayedAlerts, setDisplayedAlerts] = React.useState([])
 
-    const { enqueueSnackbar, closeSnackbar } = useSnackbar();
+    const { enqueueSnackbar } = useSnackbar();
 
     useEffect(() => {
         alerts.forEach((alert) => {
@@ -19,7 +19,7 @@ const Alert = () => {
         })
 
         if(alerts.length > 1000) setDisplayedAlerts([]);
-    }, [alerts, enqueueSnackbar]);
+    }, [alerts, enqueueSnackbar, displayedAlerts]);
 }
 
 

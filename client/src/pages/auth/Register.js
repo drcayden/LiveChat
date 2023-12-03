@@ -2,21 +2,13 @@ import React, { useState } from "react";
 import {
 	Button,
 	Typography,
-	IconButton,
-	Toolbar,
-	Box,
-	AppBar,
 	TextField,
 	Paper,
 	Grid,
-	Container,
 	Stack,
-	FormControl,
-	InputLabel,
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import styles from "./styles/auth.module.css";
-import axios from "axios";
 
 import { useDispatch, useSelector } from "react-redux";
 import { selectAuth } from "../../reducers/authReducer";

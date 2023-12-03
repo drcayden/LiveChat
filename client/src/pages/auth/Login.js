@@ -6,13 +6,12 @@ import {
 	TextField,
 	Paper,
 	Grid,
-	Container,
 	Stack,
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import styles from "./styles/auth.module.css";
 
-import { login, logout } from "../../actions/authActions";
+import { login } from "../../actions/authActions";
 
 import { useDispatch, useSelector } from "react-redux";
 import { selectAuth } from "../../reducers/authReducer";

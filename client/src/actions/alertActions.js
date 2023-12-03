@@ -1,4 +1,3 @@
-import { useSnackbar } from "notistack";
 import {
     SET_ALERT,
     REMOVE_ALERT
@@ -6,7 +5,7 @@ import {
 import { nanoid } from "nanoid";
 
 export const setAlert = (msg, timeout, position, type) => async (dispatch) => {
-    const id = nanoid();
+    const id = nanoid(); 
 
 	dispatch({
 		type: SET_ALERT,

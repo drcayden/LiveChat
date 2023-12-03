@@ -41,10 +41,10 @@ module.exports = class SocketManager {
 
 	// Add a user to a room, create the room if it doesn't exist
 	addUserToRoom(userData) {
-		if (!this.rooms[userData.room]) {
+		const foundRoom = this.getRoom(userData.room);
+
+		if (!foundRoom) {
 			this.rooms[userData.room] = new SocketRoom(userData.room, userData);
-			this.roomMapping[userData.socketId] = userData.room;
-			return this.rooms[userData.room].room_id;
 		}
 
 		this.rooms[userData.room].addUser(userData);
